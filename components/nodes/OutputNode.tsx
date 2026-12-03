@@ -1,84 +1,180 @@
 'use client';
 
-import { memo } from 'react';
-import { Handle, Position, NodeProps, Node } from '@xyflow/react';
-import { Terminal } from 'lucide-react';
+import { memo, useState, useCallback } from 'react';
+import { Position, NodeProps, Node } from '@xyflow/react';
 import { OutputNodeData } from '@/store/workflowStore';
-import { NodeStatusRing } from '@/components/NodeStatusRing';
+import { Terminal, Copy, Download, Maximize2, ChevronDown, ChevronUp } from 'lucide-react';
+import { BaseNode, NodeHeader } from './BaseNode';
+import { Button } from '@/components/ui/Button';
+import { Tooltip } from '@/components/ui/Tooltip';
+import { cn } from '@/lib/utils';
 
-export type OutputFlowNode = Node<OutputNodeData, 'outputNode'>;
+type OutputFlowNode = Node<OutputNodeData, 'outputNode'>;
 
-const statusColors = {
-  IDLE: 'border-white/10',
-  RUNNING: 'border-amber-400/80',
-  COMPLETED: 'border-emerald-500/80',
-  ERROR: 'border-red-500/80',
-} as const;
+function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [showRaw, setShowRaw] = useState(false);
 
-function OutputNodeComponent({ data }: NodeProps<OutputFlowNode>) {
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(data.output || '');
+  }, [data.output]);
+
+  const handleDownload = useCallback(() => {
+    const blob = new Blob([data.output || ''], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${data.label || 'output'}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [data.output, data.label]);
+
+  const wordCount = data.output ? data.output.trim().split(/\s+/).length : 0;
+  const charCount = data.output ? data.output.length : 0;
+  const estimatedTokens = data.output ? Math.ceil(data.output.split(/\s+/).length * 1.3) : 0;
+
+  const getStatusDisplay = () => {
+    switch (data.status) {
+      case 'RUNNING':
+        return (
+          <div className="flex flex-col items-center justify-center h-20 gap-2">
+            <div className="flex gap-1">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full bg-amber-400/80 animate-bounce"
+                  style={{ animationDelay: `${i * 0.15}s` }}
+                />
+              ))}
+            </div>
+            <p className="text-[11px] font-mono text-amber-400/60">Generating…</p>
+          </div>
+        );
+      case 'COMPLETED':
+        return (
+          <div className={cn('font-mono leading-relaxed whitespace-pre-wrap', isExpanded ? 'max-h-96' : 'max-h-48')}>
+            {showRaw ? (
+              <pre className="text-[var(--color-fg)] text-xs overflow-x-auto">
+                {data.output}
+              </pre>
+            ) : (
+              <p className="text-[var(--color-fg)] text-xs">{data.output}</p>
+            )}
+          </div>
+        );
+      case 'ERROR':
+        return (
+          <div className="flex flex-col items-center justify-center h-20 gap-2 text-red-400/80">
+            <p className="text-[11px] font-mono">Execution failed</p>
+            <p className="text-[10px] text-red-400/50">Check console for details</p>
+          </div>
+        );
+      default:
+        return (
+          <div className="flex flex-col items-center justify-center h-20 gap-2">
+            <p className="text-[11px] font-mono text-[var(--color-fg-subtle)]">Waiting for execution…</p>
+          </div>
+        );
+    }
+  };
+
   return (
-    <div className={`relative w-80 rounded-xl bg-[#121214] border ${statusColors[data.status]} shadow-xl shadow-black/40 transition-all duration-500`}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        className="!w-3.5 !h-3.5 !rounded-full !border-2 !border-emerald-400/80 !bg-[#121214] !shadow-lg !shadow-emerald-500/20"
-      />
-
-      {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
-        <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400">
-          <Terminal size={14} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold text-white/90 truncate">{data.label}</p>
-          <p className="text-[10px] text-white/30 font-mono">type:output_renderer</p>
-        </div>
-        <NodeStatusRing status={data.status} duration_ms={data.duration_ms} />
-      </div>
-
-
-      {/* Body */}
-      <div className="px-4 py-3">
-        <label className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1.5 block">
-          Generated Output
-        </label>
-        <div className="relative min-h-[100px] max-h-[200px] overflow-y-auto rounded-lg bg-white/[0.03] border border-white/[0.08] p-2.5">
-          {data.output ? (
-            <p className="text-white/75 text-xs font-mono leading-relaxed whitespace-pre-wrap">
-              {data.output}
-            </p>
-          ) : (
-            <div className="flex flex-col items-center justify-center h-20 gap-2">
-              {data.status === 'RUNNING' ? (
+    <BaseNode<OutputNodeData>
+      {...props}
+      data={data}
+      nodeColor="#059669"
+      statusColor="amber"
+      sourcePosition={Position.Right}
+      targetPosition={Position.Left}
+      header={
+        <NodeHeader
+          icon={<Terminal size={14} />}
+          iconBgColor="#059669"
+          iconColor="#34D399"
+          label={data.label}
+          typeLabel="output_renderer"
+          status={data.status}
+          duration_ms={data.duration_ms}
+        />
+      }
+    >
+      <div className="space-y-3">
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest">
+              Generated Output
+            </label>
+            <div className="flex items-center gap-1">
+              {data.output && (
                 <>
-                  <div className="flex gap-1">
-                    {[0, 1, 2].map((i) => (
-                      <span
-                        key={i}
-                        className="w-1.5 h-1.5 rounded-full bg-amber-400/80 animate-bounce"
-                        style={{ animationDelay: `${i * 0.15}s` }}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-[11px] font-mono text-amber-400/60">Generating…</p>
+                  <Tooltip content="Copy output" side="top" delay={300}>
+                    <Button variant="ghost" size="xs" onClick={handleCopy} aria-label="Copy output">
+                      <Copy size={12} />
+                    </Button>
+                  </Tooltip>
+                  <Tooltip content="Download output" side="top" delay={300}>
+                    <Button variant="ghost" size="xs" onClick={handleDownload} aria-label="Download output">
+                      <Download size={12} />
+                    </Button>
+                  </Tooltip>
+                  <Tooltip content={isExpanded ? 'Collapse' : 'Expand'} side="top" delay={300}>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => setIsExpanded(!isExpanded)}
+                      aria-label={isExpanded ? 'Collapse' : 'Expand'}
+                    >
+                      {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                    </Button>
+                  </Tooltip>
                 </>
-              ) : (
-                <p className="text-[11px] font-mono text-white/20">Waiting for execution…</p>
               )}
+            </div>
+          </div>
+
+          <div
+            className={cn(
+              'relative rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-2.5 transition-all duration-300',
+              isExpanded ? 'min-h-[300px] max-h-[400px]' : 'min-h-[100px] max-h-[200px]'
+            )}
+          >
+            {getStatusDisplay()}
+          </div>
+
+          {/* Raw/Formatted toggle */}
+          {data.output && data.status === 'COMPLETED' && (
+            <div className="flex items-center gap-2">
+              <Button
+                variant={showRaw ? 'secondary' : 'ghost'}
+                size="xs"
+                onClick={() => setShowRaw(!showRaw)}
+                className="text-[10px] font-mono"
+              >
+                {showRaw ? 'Formatted' : 'Raw'}
+              </Button>
+              <span className="text-[10px] font-mono text-[var(--color-fg-subtle)]">
+                {showRaw ? 'Showing raw text' : 'Showing formatted output'}
+              </span>
             </div>
           )}
         </div>
 
+        {/* Stats */}
         {data.output && (
-          <div className="flex items-center gap-1.5 mt-2">
+          <div className="flex items-center gap-3 pt-2 border-t border-[var(--color-border)]">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400/80 text-[10px] font-mono">
-              ~{Math.ceil(data.output.split(' ').length * 1.3)} tokens
+              ~{estimatedTokens} tokens
             </span>
-            <span className="text-[10px] font-mono text-white/20">estimated</span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400/80 text-[10px] font-mono">
+              {wordCount} words
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/20 text-violet-400/80 text-[10px] font-mono">
+              {charCount} chars
+            </span>
           </div>
         )}
       </div>
-    </div>
+    </BaseNode>
   );
 }
 

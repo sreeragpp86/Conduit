@@ -1,204 +1,144 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Key, Eye, EyeOff, Check, X, Shield, Sparkles, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { useWorkflowStore } from '@/store/workflowStore';
+import { cn } from '@/lib/utils';
+import { X, Key, Save, Check, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface ApiKeyModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const STORAGE_KEY = 'conduit_api_keys';
-
 export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
   const { apiKeys, setApiKeys } = useWorkflowStore();
-  const [groqKey, setGroqKey] = useState('');
-  const [geminiKey, setGeminiKey] = useState('');
+  const [groqKey, setGroqKey] = useState(apiKeys.groq || '');
+  const [geminiKey, setGeminiKey] = useState(apiKeys.gemini || '');
   const [showGroq, setShowGroq] = useState(false);
   const [showGemini, setShowGemini] = useState(false);
-  const [savedSuccess, setSavedSuccess] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
-  // Sync from localStorage or Zustand store on open
-  useEffect(() => {
-    if (isOpen) {
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          setGroqKey(parsed.groq || '');
-          setGeminiKey(parsed.gemini || '');
-          setApiKeys(parsed);
-        } else {
-          setGroqKey(apiKeys.groq || '');
-          setGeminiKey(apiKeys.gemini || '');
-        }
-      } catch {
-        setGroqKey(apiKeys.groq || '');
-        setGeminiKey(apiKeys.gemini || '');
-      }
-      setSavedSuccess(false);
-    }
-  }, [isOpen, apiKeys, setApiKeys]);
-
-  if (!isOpen) return null;
-
-  const handleSave = () => {
-    const keys = {
-      groq: groqKey.trim(),
-      gemini: geminiKey.trim(),
-    };
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(keys));
-    } catch {
-      // ignore storage error
-    }
-    setApiKeys(keys);
-    setSavedSuccess(true);
-    setTimeout(() => {
-      setSavedSuccess(false);
-      onClose();
-    }, 600);
+  const handleSave = async () => {
+    setSaving(true);
+    setSaved(false);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setApiKeys({ groq: groqKey, gemini: geminiKey });
+    setSaving(false);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
   };
 
-  const handleClear = () => {
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    setGroqKey('');
-    setGeminiKey('');
-    setApiKeys({});
+  const handleClose = () => {
+    setGroqKey(apiKeys.groq || '');
+    setGeminiKey(apiKeys.gemini || '');
+    onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div
-        className="relative w-full max-w-md rounded-2xl bg-[#121214] border border-white/10 shadow-2xl shadow-black/80 p-6 space-y-5 text-white/90"
-        onClick={(e) => e.stopPropagation()}
+    <AnimatePresence>
+      <Modal
+        isOpen={isOpen}
+        onClose={handleClose}
+        title="API Keys"
+        description="Configure your API keys for LLM providers. Keys are stored locally in your browser."
+        size="md"
       >
-        {/* Header */}
-        <div className="flex items-start justify-between border-b border-white/5 pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-violet-500/20 text-violet-400 border border-violet-500/30">
-              <Key size={16} />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold tracking-tight">API Credentials</h3>
-              <p className="text-[11px] font-mono text-white/40">Live LLM Provider Configuration</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg text-white/40 hover:text-white/80 hover:bg-white/5 transition-colors"
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        {/* Security Notice */}
-        <div className="flex items-center gap-2 p-2.5 rounded-lg bg-white/[0.03] border border-white/5 text-[11px] font-mono text-white/50 leading-relaxed">
-          <Shield size={14} className="text-emerald-400 shrink-0" />
-          <span>Keys are stored in your local browser storage and dispatched securely to the local backend.</span>
-        </div>
-
-        {/* Inputs */}
         <div className="space-y-4">
-          {/* Groq Key */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-white/60">
-                Groq API Key
-              </label>
-              <span className="text-[10px] font-mono text-violet-400/80">Llama-3.3-70B</span>
-            </div>
+          {/* Groq API Key */}
+          <div>
+            <label className="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">
+              Groq API Key
+            </label>
             <div className="relative">
-              <input
+              <Input
                 type={showGroq ? 'text' : 'password'}
                 value={groqKey}
                 onChange={(e) => setGroqKey(e.target.value)}
                 placeholder="gsk_..."
-                className="w-full rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono px-3 py-2 pr-9 text-white/90 placeholder-white/20 focus:outline-none focus:border-violet-500/60 focus:bg-white/[0.06] transition-all"
+                leftIcon={<Key size={14} className="text-white/40" />}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowGroq(!showGroq)}
+                    className="text-white/40 hover:text-white/60 transition-colors"
+                    aria-label={showGroq ? 'Hide key' : 'Show key'}
+                  >
+                    {showGroq ? <EyeOff size={14} /> : <Eye size={14} />}
+                  </button>
+                }
+                className="pr-12"
               />
-              <button
-                type="button"
-                onClick={() => setShowGroq(!showGroq)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors"
-              >
-                {showGroq ? <EyeOff size={14} /> : <Eye size={14} />}
-              </button>
             </div>
+            <p className="mt-1.5 text-[11px] text-white/40">
+              Get your key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:underline">Groq Console</a>
+            </p>
           </div>
 
-          {/* Gemini Key */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-white/60">
-                Google Gemini API Key
-              </label>
-              <span className="text-[10px] font-mono text-blue-400/80">Gemini-2.5-Flash</span>
-            </div>
+          {/* Gemini API Key */}
+          <div>
+            <label className="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">
+              Gemini API Key
+            </label>
             <div className="relative">
-              <input
+              <Input
                 type={showGemini ? 'text' : 'password'}
                 value={geminiKey}
                 onChange={(e) => setGeminiKey(e.target.value)}
-                placeholder="AIzaSy..."
-                className="w-full rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono px-3 py-2 pr-9 text-white/90 placeholder-white/20 focus:outline-none focus:border-blue-500/60 focus:bg-white/[0.06] transition-all"
+                placeholder="AIza..."
+                leftIcon={<Key size={14} className="text-white/40" />}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowGemini(!showGemini)}
+                    className="text-white/40 hover:text-white/60 transition-colors"
+                    aria-label={showGemini ? 'Hide key' : 'Show key'}
+                  >
+                    {showGemini ? <EyeOff size={14} /> : <Eye size={14} />}
+                  </button>
+                }
+                className="pr-12"
               />
-              <button
-                type="button"
-                onClick={() => setShowGemini(!showGemini)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition-colors"
-              >
-                {showGemini ? <EyeOff size={14} /> : <Eye size={14} />}
-              </button>
             </div>
+            <p className="mt-1.5 text-[11px] text-white/40">
+              Get your key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:underline">Google AI Studio</a>
+            </p>
           </div>
-        </div>
 
-        {/* Fallback Notice */}
-        <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-300/80">
-          <Sparkles size={13} className="shrink-0 mt-0.5" />
-          <span>If no keys are provided, Conduit automatically falls back to deterministic synthesizer output so all DAG simulations succeed locally.</span>
-        </div>
-
-        {/* Footer Buttons */}
-        <div className="flex items-center justify-between pt-2 border-t border-white/5">
-          <button
-            type="button"
-            onClick={handleClear}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-red-400/70 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-          >
-            <Trash2 size={12} />
-            Clear
-          </button>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/50 hover:text-white/80 hover:bg-white/5 transition-colors"
+          {/* Status message */}
+          {saved && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm"
             >
+              <Check size={14} />
+              <span>API keys saved successfully</span>
+            </motion.div>
+          )}
+
+          {/* Actions */}
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+            <Button variant="ghost" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="primary"
               onClick={handleSave}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white shadow-lg shadow-violet-500/25 transition-all"
+              disabled={saving}
+              className="gap-1.5"
             >
-              {savedSuccess ? (
-                <>
-                  <Check size={13} /> Saved
-                </>
-              ) : (
-                'Save Keys'
-              )}
-            </button>
+              {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+              {saving ? 'Saving...' : 'Save Keys'}
+            </Button>
           </div>
         </div>
-      </div>
-    </div>
+      </Modal>
+    </AnimatePresence>
   );
 }
