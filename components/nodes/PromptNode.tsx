@@ -52,7 +52,10 @@ function PromptNodeComponent({ id, data, ...props }: NodeProps<PromptFlowNode>) 
       <div className="space-y-3">
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest">
+            <label
+              htmlFor={`prompt-input-${id}`}
+              className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest"
+            >
               Prompt / Topic
             </label>
             <div className="flex items-center gap-1">
@@ -69,6 +72,7 @@ function PromptNodeComponent({ id, data, ...props }: NodeProps<PromptFlowNode>) 
             </div>
           </div>
           <Textarea
+            id={`prompt-input-${id}`}
             value={data.prompt}
             onChange={handlePromptChange}
             rows={4}

@@ -63,10 +63,14 @@ function LlmNodeComponent({ id, data, ...props }: NodeProps<LlmFlowNode>) {
       <div className="space-y-3">
         {/* Model Selector */}
         <div>
-          <label className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest mb-1.5 block">
+          <label
+            htmlFor={`llm-model-${id}`}
+            className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest mb-1.5 block"
+          >
             Model
           </label>
           <Select
+            id={`llm-model-${id}`}
             value={data.model}
             onChange={(e) => handleModelChange(e.target.value)}
             options={MODELS.map((m) => ({ value: m.value, label: m.label }))}
@@ -78,10 +82,14 @@ function LlmNodeComponent({ id, data, ...props }: NodeProps<LlmFlowNode>) {
 
         {/* System Instruction */}
         <div>
-          <label className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest mb-1.5 block">
+          <label
+            htmlFor={`llm-system-${id}`}
+            className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest mb-1.5 block"
+          >
             System Instruction
           </label>
           <Input
+            id={`llm-system-${id}`}
             value={data.systemInstruction}
             onChange={handleInstructionChange}
             placeholder="You are a helpful assistant…"

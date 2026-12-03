@@ -361,114 +361,138 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
 
   executeDAG: async () => {
     const state = useWorkflowStore.getState();
-    const { nodes, edges, apiKeys, setIsExecuting, setNodeStatus, setNodeOutput, setEdgesAnimated, resetNodeStatuses } = state;
+    const {
+      nodes,
+      edges,
+      apiKeys,
+      isExecuting,
+      setIsExecuting,
+      setNodeStatus,
+      setNodeOutput,
+      setEdgesAnimated,
+      resetNodeStatuses,
+      setExecutionProgress,
+      updateNodeData,
+    } = state;
 
-    if (nodes.length === 0) return;
+    if (nodes.length === 0 || isExecuting) return;
 
     setIsExecuting(true);
     setEdgesAnimated(true);
     resetNodeStatuses();
 
-    // Build adjacency list for topological sort
-    const adj = new Map<string, string[]>();
-    const inDegree = new Map<string, number>();
-    nodes.forEach((n) => {
-      adj.set(n.id, []);
-      inDegree.set(n.id, 0);
-    });
-    edges.forEach((e) => {
-      adj.get(e.source)?.push(e.target);
-      inDegree.set(e.target, (inDegree.get(e.target) ?? 0) + 1);
-    });
-
-    // Kahn's algorithm for topological sort
-    const queue = Array.from(inDegree.entries())
-      .filter(([, deg]) => deg === 0)
-      .map(([id]) => id);
-
-    const sorted: string[] = [];
-    while (queue.length) {
-      const id = queue.shift()!;
-      sorted.push(id);
-      adj.get(id)?.forEach((target) => {
-        const deg = inDegree.get(target)! - 1;
-        inDegree.set(target, deg);
-        if (deg === 0) queue.push(target);
-      });
-    }
-
-    if (sorted.length !== nodes.length) {
-      console.error('Cycle detected in workflow');
-      setIsExecuting(false);
-      return;
-    }
-
     const startTime = Date.now();
+    const total = nodes.length;
     let completed = 0;
+    setExecutionProgress({ currentNode: null, completed: 0, total, startTime });
 
-    for (const nodeId of sorted) {
-      const node = nodes.find((n) => n.id === nodeId);
-      if (!node) continue;
+    let activeKeys = { ...apiKeys };
+    try {
+      const stored = localStorage.getItem('conduit_api_keys');
+      if (stored) {
+        activeKeys = { ...activeKeys, ...JSON.parse(stored) };
+      }
+    } catch {
+      // ignore localStorage errors
+    }
 
-      setNodeStatus(nodeId, 'RUNNING');
-      state.setExecutionProgress({ currentNode: nodeId, completed, total: sorted.length, startTime });
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/execute`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nodes: nodes.map((n) => ({ id: n.id, type: n.type, data: n.data })),
+          edges: edges.map((e) => ({ id: e.id, source: e.source, target: e.target })),
+          api_keys: activeKeys,
+        }),
+      });
 
-      // Simulate execution with backend call
-      try {
-        let result = '';
-        const durationStart = performance.now();
-
-        if (node.type === 'promptNode') {
-          const data = node.data as import('@/store/workflowStore').PromptNodeData;
-          result = data.prompt || 'No prompt provided';
-        } else if (node.type === 'llmNode') {
-          const data = node.data as import('@/store/workflowStore').LlmNodeData;
-          const promptInput = nodes.find((n) => edges.some((e) => e.target === nodeId && e.source === n.id));
-          const inputText = promptInput ? (promptInput.data as import('@/store/workflowStore').PromptNodeData).prompt : '';
-
-          // Call backend API
-          const res = await fetch(`${BACKEND_URL}/execute`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: data.model,
-              system_instruction: data.systemInstruction,
-              prompt: inputText,
-              api_keys: apiKeys,
-            }),
-          });
-
-          if (!res.ok) throw new Error(`Backend error: ${res.statusText}`);
-          const json = await res.json();
-          result = json.output || '';
-        } else if (node.type === 'outputNode') {
-          const inputNode = nodes.find((n) => edges.some((e) => e.target === nodeId && e.source === n.id));
-          result = inputNode ? (inputNode.data as any).output || '' : 'No input connected';
+      if (!res.ok) {
+        let msg = res.statusText || `Server error (${res.status})`;
+        try {
+          const body = await res.json();
+          msg = body?.detail ?? body?.message ?? msg;
+        } catch {
+          // ignore parse error
         }
-
-        const duration = Math.round(performance.now() - durationStart);
-        setNodeStatus(nodeId, 'COMPLETED', duration);
-        if (node.type === 'outputNode') {
-          setNodeOutput(nodeId, result);
-        } else if (node.type === 'llmNode') {
-          // Store output on llm node for downstream
-          state.updateNodeData(nodeId, { output: result } as any);
-        }
-      } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        state.updateNodeData(nodeId, { error: errorMessage } as any);
-        setNodeStatus(nodeId, 'ERROR');
-        console.error(`Node ${nodeId} failed:`, err);
-        // Stop execution on error
-        break;
+        throw new Error(msg);
       }
 
-      completed++;
-      state.setExecutionProgress({ currentNode: nodeId, completed, total: sorted.length, startTime });
-    }
+      const reader = res.body?.getReader();
+      if (!reader) throw new Error('No response body — cannot read SSE stream.');
 
-    setIsExecuting(false);
-    setEdgesAnimated(false);
-    // Keep executionProgress for completion display - component will handle dismissal
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() ?? '';
+
+        for (const frame of frames) {
+          const line = frame.trim();
+          if (!line.startsWith('data:')) continue;
+
+          const jsonStr = line.slice('data:'.length).trim();
+          if (!jsonStr) continue;
+
+          let evt: {
+            event?: string;
+            message?: string;
+            node_id?: string;
+            status?: NodeStatus;
+            output?: string;
+            duration_ms?: number;
+          };
+          try {
+            evt = JSON.parse(jsonStr);
+          } catch {
+            console.warn('[Conduit] Failed to parse SSE frame:', jsonStr);
+            continue;
+          }
+
+          if (evt.event === 'ERROR') {
+            throw new Error(evt.message || 'Pipeline execution failed');
+          }
+          if (evt.event === 'PIPELINE_COMPLETE') {
+            break;
+          }
+
+          if (evt.node_id) {
+            if (evt.status === 'RUNNING') {
+              setNodeStatus(evt.node_id, 'RUNNING');
+              setExecutionProgress({ currentNode: evt.node_id, completed, total, startTime });
+            } else if (evt.status === 'COMPLETED') {
+              setNodeStatus(evt.node_id, 'COMPLETED', evt.duration_ms);
+              if (evt.output !== undefined) {
+                setNodeOutput(evt.node_id, evt.output);
+              }
+              completed++;
+              setExecutionProgress({ currentNode: evt.node_id, completed, total, startTime });
+            } else if (evt.status === 'ERROR') {
+              updateNodeData(evt.node_id, { error: evt.message || 'Node execution failed' });
+              setNodeStatus(evt.node_id, 'ERROR');
+            }
+          }
+        }
+      }
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      const targetNode =
+        useWorkflowStore.getState().nodes.find((n) => n.data.status === 'RUNNING') ??
+        useWorkflowStore.getState().nodes[0];
+      if (targetNode) {
+        updateNodeData(targetNode.id, { error: errorMessage });
+        setNodeStatus(targetNode.id, 'ERROR');
+      }
+      setExecutionProgress(null);
+      console.error('Workflow execution failed:', err);
+    } finally {
+      setIsExecuting(false);
+      setEdgesAnimated(false);
+    }
   },
 }));

@@ -9,16 +9,7 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export function ExecutionProgress() {
-  const { executionProgress, isExecuting, setIsExecuting, resetWorkflow, nodes, edges, setExecutionProgress } = useWorkflowStore();
-
-  if (!executionProgress && !isExecuting) return null;
-
-  const progress = executionProgress
-    ? Math.round((executionProgress.completed / executionProgress.total) * 100)
-    : 0;
-
-  const elapsed = executionProgress ? Math.round((Date.now() - executionProgress.startTime) / 1000) : 0;
-  const elapsedStr = `${Math.floor(elapsed / 60)}:${(elapsed % 60).toString().padStart(2, '0')}`;
+  const { executionProgress, isExecuting, setIsExecuting, resetWorkflow, nodes, setExecutionProgress } = useWorkflowStore();
 
   const isCompleted = !isExecuting && executionProgress && executionProgress.completed === executionProgress.total;
 
@@ -31,6 +22,15 @@ export function ExecutionProgress() {
       return () => clearTimeout(timer);
     }
   }, [isCompleted, setExecutionProgress]);
+
+  if (!executionProgress && !isExecuting) return null;
+
+  const progress = executionProgress
+    ? Math.round((executionProgress.completed / executionProgress.total) * 100)
+    : 0;
+
+  const elapsed = executionProgress ? Math.round((Date.now() - executionProgress.startTime) / 1000) : 0;
+  const elapsedStr = `${Math.floor(elapsed / 60)}:${(elapsed % 60).toString().padStart(2, '0')}`;
 
   const handleCancel = () => {
     setIsExecuting(false);

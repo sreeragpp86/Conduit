@@ -101,9 +101,9 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
       <div className="space-y-3">
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest">
+            <span className="text-[10px] font-mono text-[var(--color-fg-muted)] uppercase tracking-widest">
               Generated Output
-            </label>
+            </span>
             <div className="flex items-center gap-1">
               {data.output && (
                 <>
@@ -134,7 +134,7 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
 
           <div
             className={cn(
-              'relative rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-2.5 transition-all duration-300',
+              'relative rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-2.5 overflow-y-auto nodrag nowheel transition-all duration-300',
               isExpanded ? 'min-h-[300px] max-h-[400px]' : 'min-h-[100px] max-h-[200px]'
             )}
           >

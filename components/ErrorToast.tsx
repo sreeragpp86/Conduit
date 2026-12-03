@@ -18,13 +18,9 @@ export function ErrorToast() {
 
   // Find nodes with ERROR status
   const errorNodes = nodes.filter((n) => n.data.status === 'ERROR');
-
-  if (errorNodes.length === 0 && isExecuting) return null;
-
-  // Only show toast for the most recent error
   const latestError = errorNodes[errorNodes.length - 1];
 
-  if (!latestError && isExecuting) return null;
+  if (!latestError) return null;
 
   const handleRetry = () => {
     // Reset the failed node to IDLE and restart execution
