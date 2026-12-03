@@ -1,11 +1,10 @@
 'use client';
 
-import { useRef, useImperativeHandle, forwardRef } from 'react';
+import { useRef, useImperativeHandle, forwardRef, useCallback } from 'react';
 import {
   ReactFlow,
   Background,
   BackgroundVariant,
-  Controls,
   MiniMap,
   NodeTypes,
   Panel,
@@ -57,6 +56,10 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
     onConnect,
     onNodesDelete,
     setSelectedNodeId,
+    addNodeAtPosition,
+    showMiniMap,
+    showGrid,
+    snapToGrid,
   } = useWorkflowStore();
 
   useImperativeHandle(ref, () => ({
@@ -71,9 +74,37 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
     useWorkflowStore.getState().setReactFlowWrapper?.(instance);
   };
 
+  const handleDragOver = useCallback((event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  }, []);
+
+  const handleDrop = useCallback(
+    (event: React.DragEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      const type = event.dataTransfer.getData('application/reactflow') as
+        | 'promptNode'
+        | 'llmNode'
+        | 'outputNode'
+        | '';
+      if (!type || !reactFlowInstance.current) return;
+
+      const position = reactFlowInstance.current.screenToFlowPosition({
+        x: event.clientX,
+        y: event.clientY,
+      });
+      addNodeAtPosition(type, position);
+    },
+    [addNodeAtPosition]
+  );
+
   return (
     // ⚠️ CRITICAL: Container must have explicit dimensions for React Flow to render
-    <div className={cn("w-full h-full overflow-hidden bg-[var(--color-bg)] relative")}>
+    <div
+      className={cn("w-full h-full overflow-hidden bg-[var(--color-bg)] relative")}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+    >
       <ReactFlow
         onInit={handleInit}
         nodes={nodes}
@@ -86,6 +117,8 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
         nodeTypes={nodeTypes}
         fitView
         fitViewOptions={{ padding: 0.25 }}
+        snapToGrid={snapToGrid}
+        snapGrid={[16, 16]}
         deleteKeyCode={['Backspace', 'Delete']}
         nodesFocusable={true}
         edgesFocusable={true}
@@ -95,26 +128,25 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
         }}
         proOptions={{ hideAttribution: true }}
       >
-        <Background
-          variant={BackgroundVariant.Dots}
-          gap={20}
-          size={1}
-          color="#27272A"
-        />
+        {showGrid && (
+          <Background
+            variant={BackgroundVariant.Dots}
+            gap={20}
+            size={1}
+            color="#27272A"
+          />
+        )}
 
-        <Controls
-          className="!bg-[var(--color-bg-elevated)] !border-[var(--color-border)] !shadow-xl [&>button]:!bg-[var(--color-bg-elevated)] [&>button]:!border-[var(--color-border)] [&>button]:!text-[var(--color-fg-muted)] [&>button:hover]:!bg-[var(--color-bg-subtle)] [&>button:hover]:!text-[var(--color-fg)]"
-          position="bottom-right"
-        />
-
-        <MiniMap
-          nodeColor={nodeColor}
-          maskColor="rgba(9,9,11,0.85)"
-          className="!bg-[var(--color-bg-elevated)] !border-[var(--color-border)] !rounded-xl !shadow-xl overflow-hidden"
-          position="bottom-left"
-          pannable
-          zoomable
-        />
+        {showMiniMap && (
+          <MiniMap
+            nodeColor={nodeColor}
+            maskColor="rgba(9,9,11,0.85)"
+            className="!bg-[var(--color-bg-elevated)] !border-[var(--color-border)] !rounded-xl !shadow-xl overflow-hidden"
+            position="bottom-left"
+            pannable
+            zoomable
+          />
+        )}
 
         {/* Live Node & Edge Telemetry Badge */}
         <Panel position="top-right">

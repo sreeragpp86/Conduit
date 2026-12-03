@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, ReactNode, ReactElement, cloneElement, isValidElement } from 'react';
+import { useState, useRef, useEffect, useId, useCallback, ReactNode, ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 
@@ -10,47 +10,69 @@ export interface TooltipProps {
   side?: 'top' | 'bottom' | 'left' | 'right';
   delay?: number;
   align?: 'start' | 'center' | 'end';
+  className?: string;
 }
 
-const sideStyles = {
-  top: 'bottom-full left-1/2 -translate-x-1/2 mb-2',
-  bottom: 'top-full left-1/2 -translate-x-1/2 mt-2',
-  left: 'right-full top-1/2 -translate-y-1/2 mr-2',
-  right: 'left-full top-1/2 -translate-y-1/2 ml-2',
-};
-
-const arrowStyles = {
-  top: 'top-full left-1/2 -translate-x-1/2 border-t-white/10 [data-theme=light]:border-t-gray-200',
-  bottom: 'bottom-full left-1/2 -translate-x-1/2 border-b-white/10 [data-theme=light]:border-b-gray-200',
-  left: 'left-full top-1/2 -translate-y-1/2 border-l-white/10 [data-theme=light]:border-l-gray-200',
-  right: 'right-full top-1/2 -translate-y-1/2 border-r-white/10 [data-theme=light]:border-r-gray-200',
-};
-
-interface TooltipTriggerProps {
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
-  onFocus: () => void;
-  onBlur: () => void;
-  onKeyDown: (e: React.KeyboardEvent) => void;
-  'aria-describedby': string | undefined;
-  ref: (el: HTMLElement | null) => void;
-}
+const GAP = 8;
 
 export function Tooltip({
   content,
   children,
   side = 'top',
   delay = 200,
-  align = 'center',
+  className,
 }: TooltipProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [coords, setCoords] = useState<{ top: number; left: number } | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const tooltipRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
+  const tooltipId = useId();
+
+  const updatePosition = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+
+    let top = 0;
+    let left = 0;
+
+    switch (side) {
+      case 'top':
+        top = rect.top - GAP;
+        left = rect.left + rect.width / 2;
+        break;
+      case 'bottom':
+        top = rect.bottom + GAP;
+        left = rect.left + rect.width / 2;
+        break;
+      case 'left':
+        top = rect.top + rect.height / 2;
+        left = rect.left - GAP;
+        break;
+      case 'right':
+        top = rect.top + rect.height / 2;
+        left = rect.right + GAP;
+        break;
+    }
+
+    // Clamp horizontal/vertical anchor away from viewport edges
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (side === 'top' || side === 'bottom') {
+      left = Math.max(48, Math.min(vw - 48, left));
+    } else {
+      top = Math.max(24, Math.min(vh - 24, top));
+    }
+
+    setCoords({ top, left });
+  }, [side]);
 
   const showTooltip = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setIsVisible(true), delay);
+    timeoutRef.current = setTimeout(() => {
+      updatePosition();
+      setIsVisible(true);
+    }, delay);
   };
 
   const hideTooltip = () => {
@@ -62,54 +84,65 @@ export function Tooltip({
     if (e.key === 'Escape') hideTooltip();
   };
 
-  // Wrap child in a div to attach event listeners
-  const childWithListeners = (
-    <div
-      ref={triggerRef}
-      onMouseEnter={showTooltip}
-      onMouseLeave={hideTooltip}
-      onFocus={showTooltip}
-      onBlur={hideTooltip}
-      onKeyDown={handleKeyDown}
-      aria-describedby={isVisible ? 'tooltip-content' : undefined}
-      style={{ display: 'inline-block' }}
-    >
-      {children}
-    </div>
-  );
+  useEffect(() => {
+    if (!isVisible) return;
+    updatePosition();
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [isVisible, updatePosition]);
 
-  const tooltipContent = isVisible && (
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const transformBySide = {
+    top: 'translate(-50%, -100%)',
+    bottom: 'translate(-50%, 0)',
+    left: 'translate(-100%, -50%)',
+    right: 'translate(0, -50%)',
+  };
+
+  const tooltipContent = isVisible && coords && typeof document !== 'undefined' && (
     <div
-      ref={tooltipRef}
-      id="tooltip-content"
+      id={tooltipId}
       role="tooltip"
+      style={{
+        top: `${coords.top}px`,
+        left: `${coords.left}px`,
+        transform: transformBySide[side],
+      }}
       className={cn(
-        'fixed z-[700] px-2.5 py-1.5 rounded-lg',
-        'bg-white/10 [data-theme=light]:bg-gray-900',
-        'border border-white/10 [data-theme=light]:border-gray-700',
-        'text-white/90 [data-theme=light]:text-white',
-        'text-xs font-mono whitespace-nowrap',
-        'shadow-lg shadow-black/50',
-        'animate-in fade-in-0 zoom-in-95 duration-150',
-        sideStyles[side]
+        'fixed z-[700] pointer-events-none px-2.5 py-1.5 rounded-lg',
+        'bg-zinc-900/95 [data-theme=light]:bg-gray-900 backdrop-blur-md',
+        'border border-white/15 [data-theme=light]:border-gray-700',
+        'text-white text-xs font-mono whitespace-nowrap',
+        'shadow-xl shadow-black/50'
       )}
     >
-      <div className="relative">
-        {content}
-        <div
-          className={cn(
-            'absolute w-0 h-0 border-4 border-transparent',
-            arrowStyles[side]
-          )}
-          aria-hidden="true"
-        />
-      </div>
+      {content}
     </div>
   );
 
   return (
     <>
-      {childWithListeners}
+      <div
+        ref={triggerRef}
+        onMouseEnter={showTooltip}
+        onMouseLeave={hideTooltip}
+        onFocus={showTooltip}
+        onBlur={hideTooltip}
+        onKeyDown={handleKeyDown}
+        aria-describedby={isVisible ? tooltipId : undefined}
+        className={cn('inline-flex', className)}
+      >
+        {children}
+      </div>
       {tooltipContent && createPortal(tooltipContent, document.body)}
     </>
   );

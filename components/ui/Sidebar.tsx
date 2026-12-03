@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
 import { Drawer } from './Drawer';
+import { Tooltip } from './Tooltip';
 
 export interface SidebarProps {
   isOpen: boolean;
@@ -44,11 +45,13 @@ export function Sidebar({
         size="lg"
       >
         <div className="h-full flex flex-col">
-          <div className="flex items-center justify-between p-4 border-b border-white/10">
-            <h2 className="text-sm font-semibold text-white">Menu</h2>
-            <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close sidebar">
-              <ChevronRight size={16} />
-            </Button>
+          <div className="flex items-center justify-between p-4 border-b border-[var(--color-border)]">
+            <h2 className="text-sm font-semibold text-[var(--color-fg)]">Menu</h2>
+            <Tooltip content="Close menu" side="right" delay={200}>
+              <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close sidebar">
+                <ChevronLeft size={16} />
+              </Button>
+            </Tooltip>
           </div>
           <div className="flex-1 overflow-y-auto p-4">{children}</div>
         </div>
@@ -56,50 +59,51 @@ export function Sidebar({
     );
   }
 
-  // Desktop sidebar
+  // Desktop sidebar (flow layout column, never overlaps canvas)
   return (
-    <>
-      <aside
-        className={cn(
-          'fixed left-0 top-0 z-[300] h-full bg-white/5 [data-theme="light"]:bg-white',
-          'border-r border-white/10 [data-theme="light"]:border-gray-200',
-          'flex flex-col transition-all duration-300 ease-out',
-          'overflow-y-auto',
-          collapsed ? 'w-16' : `w-[${width}px]`
-        )}
-        aria-label="Sidebar"
-      >
-        {collapsible && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn(
-              'mx-2 mt-2 w-[calc(100%-0.5rem)]',
-              collapsed ? 'justify-center' : 'justify-between'
-            )}
-            onClick={() => onCollapseChange?.(!collapsed)}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-expanded={!collapsed}
-          >
-            {!collapsed && <span className="text-xs font-mono text-white/50">Menu</span>}
-            {collapsed ? (
-              <ChevronRight size={14} />
-            ) : (
-              <ChevronLeft size={14} />
-            )}
-          </Button>
-        )}
+    <aside
+      style={{ width: collapsed ? 64 : width }}
+      className={cn(
+        'relative shrink-0 h-full bg-[var(--color-bg-elevated)]',
+        'border-r border-[var(--color-border)]',
+        'flex flex-col transition-[width] duration-200 ease-out overflow-hidden'
+      )}
+      aria-label="Sidebar"
+    >
+      {collapsible && (
         <div
           className={cn(
-            'flex-1 overflow-y-auto p-4',
-            collapsed && 'px-2'
+            'flex items-center h-11 px-3 border-b border-[var(--color-border)] shrink-0',
+            collapsed ? 'justify-center' : 'justify-between'
           )}
         >
-          {children}
+          {!collapsed && (
+            <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-fg-muted)]">
+              Menu
+            </span>
+          )}
+          <Tooltip content={collapsed ? 'Expand menu' : 'Collapse menu'} side="right" delay={200}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              onClick={() => onCollapseChange?.(!collapsed)}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!collapsed}
+            >
+              {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+            </Button>
+          </Tooltip>
         </div>
-      </aside>
-
-      {/* Overlay for mobile (handled by Drawer) */}
-    </>
+      )}
+      <div
+        className={cn(
+          'flex-1 min-h-0 overflow-y-auto',
+          collapsed ? 'p-2' : 'p-3'
+        )}
+      >
+        {children}
+      </div>
+    </aside>
   );
 }

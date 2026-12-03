@@ -54,8 +54,8 @@ export function ExecutionProgress() {
         exit={{ opacity: 0, y: -20, scale: 0.95 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className={cn(
-          'fixed bottom-24 right-4 z-[100] w-80',
-          'bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl shadow-2xl',
+          'absolute top-4 right-4 z-[100] w-80',
+          'bg-[var(--color-bg-elevated)]/95 backdrop-blur-xl border border-[var(--color-border)] rounded-xl shadow-2xl',
           'overflow-hidden'
         )}
         role="status"

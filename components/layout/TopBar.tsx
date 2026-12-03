@@ -27,67 +27,67 @@ export function TopBar() {
   return (
     <>
       <header className={cn(
-        'sticky top-0 z-[200] flex items-center justify-between gap-4',
-        'px-4 py-3 border-b border-white/10 [data-theme=light]:border-gray-200',
-        'bg-white/5 [data-theme=light]:bg-white/80 backdrop-blur-xl',
-        sidebarCollapsed ? 'lg:pl-16' : 'lg:pl-[280px]'
+        'relative z-[200] shrink-0 flex items-center justify-between gap-4',
+        'px-4 h-14 border-b border-[var(--color-border)]',
+        'bg-[var(--color-bg-elevated)]/95 backdrop-blur-xl'
       )}>
-        {/* Left: Brand + Mobile menu button */}
-        <div className="flex items-center gap-4">
+        {/* Left: Mobile menu button + Brand + Workflow title */}
+        <div className="flex items-center gap-3 min-w-0">
           {/* Mobile sidebar toggle */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="lg:hidden"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
-            aria-expanded={sidebarOpen}
-          >
-            {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
-          </Button>
+          <Tooltip content={sidebarOpen ? 'Close menu' : 'Open menu'} side="bottom" delay={200} className="lg:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+              aria-expanded={sidebarOpen}
+            >
+              {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
+            </Button>
+          </Tooltip>
 
           {/* Brand */}
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 shadow-sm">
               <Zap size={16} className="text-white" />
             </div>
-            <div className="hidden sm:block">
-              <h1 className="text-sm font-bold text-white tracking-tight">Conduit</h1>
-              <p className="text-[10px] font-mono text-white/40">DAG Workflow Engine</p>
+            <div className="hidden sm:block leading-tight">
+              <h1 className="text-sm font-bold text-[var(--color-fg)] tracking-tight whitespace-nowrap">Conduit</h1>
+              <p className="text-[10px] font-mono text-[var(--color-fg-muted)] whitespace-nowrap">DAG Workflow Engine</p>
             </div>
           </div>
 
           {/* Workflow title (editable in future) */}
-          <div className="hidden md:block px-3 py-1.5 rounded-lg bg-white/5 [data-theme=light]:bg-gray-100 border border-white/10 [data-theme=light]:border-gray-200">
-            <span className="text-xs font-mono text-white/60 [data-theme=light]:text-gray-500">Untitled Workflow</span>
+          <div className="hidden md:flex items-center px-3 py-1.5 rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border)] shrink-0">
+            <span className="text-xs font-mono text-[var(--color-fg-muted)] whitespace-nowrap">Untitled Workflow</span>
           </div>
         </div>
 
         {/* Right: Actions + Theme + Status */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Save/Export buttons */}
-          <Tooltip content="Save workflow" side="bottom" delay={300}>
+          <Tooltip content="Save workflow" side="bottom" delay={200}>
             <Button variant="ghost" size="sm" aria-label="Save workflow">
               <Save size={16} />
             </Button>
           </Tooltip>
 
-          <Tooltip content="Export workflow" side="bottom" delay={300}>
+          <Tooltip content="Export workflow" side="bottom" delay={200}>
             <Button variant="ghost" size="sm" aria-label="Export workflow">
               <Download size={16} />
             </Button>
           </Tooltip>
 
-          <Tooltip content="Import workflow" side="bottom" delay={300}>
+          <Tooltip content="Import workflow" side="bottom" delay={200}>
             <Button variant="ghost" size="sm" aria-label="Import workflow">
               <Upload size={16} />
             </Button>
           </Tooltip>
 
-          <div className="w-px h-6 bg-white/10 [data-theme=light]:bg-gray-200 mx-1" />
+          <div className="w-px h-5 bg-[var(--color-border)] mx-1" />
 
           {/* Settings */}
-          <Tooltip content="Settings (API Keys)" side="bottom" delay={300}>
+          <Tooltip content="Settings (API Keys)" side="bottom" delay={200}>
             <Button variant="ghost" size="sm" onClick={() => setShowApiKeys(true)} aria-label="Settings">
               <Settings size={16} />
             </Button>
@@ -96,12 +96,12 @@ export function TopBar() {
           {/* Theme toggle */}
           <ThemeToggle size="sm" />
 
-          <div className="w-px h-6 bg-white/10 [data-theme=light]:bg-gray-200 mx-1" />
+          <div className="w-px h-5 bg-[var(--color-border)] mx-1" />
 
           {/* Backend status */}
           <BackendStatusIndicator />
 
-          <div className="w-px h-6 bg-white/10 [data-theme=light]:bg-gray-200 mx-1" />
+          <div className="w-px h-5 bg-[var(--color-border)] mx-1" />
 
           {/* Execute button */}
           <ExecuteButton />

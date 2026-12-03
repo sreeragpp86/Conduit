@@ -128,6 +128,13 @@ interface WorkflowState {
   // Node settings modal
   selectedNodeId: string | null;
   setSelectedNodeId: (id: string | null) => void;
+  // Canvas view toggles
+  showMiniMap: boolean;
+  showGrid: boolean;
+  snapToGrid: boolean;
+  toggleMiniMap: () => void;
+  toggleGrid: () => void;
+  toggleSnapToGrid: () => void;
   // onNodesChange etc.
   onNodesChange: (changes: NodeChange[]) => void;
   onEdgesChange: (changes: EdgeChange[]) => void;
@@ -167,6 +174,13 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
   // Node settings modal
   selectedNodeId: null,
   setSelectedNodeId: (id) => set({ selectedNodeId: id }),
+  // Canvas view toggles
+  showMiniMap: true,
+  showGrid: true,
+  snapToGrid: false,
+  toggleMiniMap: () => set((s) => ({ showMiniMap: !s.showMiniMap })),
+  toggleGrid: () => set((s) => ({ showGrid: !s.showGrid })),
+  toggleSnapToGrid: () => set((s) => ({ snapToGrid: !s.snapToGrid })),
 
   onNodesChange: (changes) =>
     set((state) => ({

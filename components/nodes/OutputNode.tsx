@@ -143,15 +143,17 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
 
           {/* Raw/Formatted toggle */}
           {data.output && data.status === 'COMPLETED' && (
-            <div className="flex items-center gap-2">
-              <Button
-                variant={showRaw ? 'secondary' : 'ghost'}
-                size="xs"
-                onClick={() => setShowRaw(!showRaw)}
-                className="text-[10px] font-mono"
-              >
-                {showRaw ? 'Formatted' : 'Raw'}
-              </Button>
+            <div className="flex items-center gap-2 pt-2">
+              <Tooltip content={showRaw ? 'Switch to formatted view' : 'Switch to raw text'} side="top" delay={200}>
+                <Button
+                  variant={showRaw ? 'secondary' : 'ghost'}
+                  size="xs"
+                  onClick={() => setShowRaw(!showRaw)}
+                  className="text-[10px] font-mono"
+                >
+                  {showRaw ? 'Formatted' : 'Raw'}
+                </Button>
+              </Tooltip>
               <span className="text-[10px] font-mono text-[var(--color-fg-subtle)]">
                 {showRaw ? 'Showing raw text' : 'Showing formatted output'}
               </span>

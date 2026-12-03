@@ -41,7 +41,7 @@ export function TabsList({ children, className, ...props }: React.HTMLAttributes
       role="tablist"
       aria-orientation="horizontal"
       className={cn(
-        'inline-flex h-9 items-center justify-center rounded-lg bg-white/5 [data-theme=light]:bg-gray-100 p-1',
+        'flex h-9 items-center justify-center rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border)] p-1',
         className
       )}
       {...props}
@@ -76,12 +76,12 @@ export function TabsTrigger({
       disabled={disabled}
       onClick={() => !disabled && onValueChange(value)}
       className={cn(
-        'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-all',
+        'inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium transition-all',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50',
         'disabled:pointer-events-none disabled:opacity-50',
         isActive
-          ? 'bg-white/5 [data-theme=light]:bg-white text-white [data-theme=light]:text-gray-900 shadow-sm'
-          : 'text-white/70 [data-theme=light]:text-gray-600 hover:text-white [data-theme=light]:hover:text-gray-900',
+          ? 'bg-white/10 [data-theme=light]:bg-white text-[var(--color-fg)] shadow-sm'
+          : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]',
         className
       )}
       {...props}

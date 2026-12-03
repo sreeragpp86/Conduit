@@ -4,6 +4,7 @@ import { useWorkflowStore } from '@/store/workflowStore';
 import { cn } from '@/lib/utils';
 import { AlertTriangle, X, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Tooltip } from '@/components/ui/Tooltip';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ExecutionError {
@@ -46,8 +47,8 @@ export function ErrorToast() {
         exit={{ opacity: 0, y: -20, scale: 0.95 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className={cn(
-          'fixed bottom-24 left-4 z-[100] w-80',
-          'bg-red-500/10 border border-red-500/30 rounded-xl shadow-2xl',
+          'absolute bottom-4 left-4 z-[100] w-80',
+          'bg-red-950/90 [data-theme=light]:bg-red-50 backdrop-blur-xl border border-red-500/30 rounded-xl shadow-2xl',
           'overflow-hidden'
         )}
         role="alert"
@@ -55,19 +56,21 @@ export function ErrorToast() {
         aria-label="Execution error"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-red-500/30 bg-red-500/5">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-red-500/30 bg-red-500/10">
           <div className="flex items-center gap-2">
             <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-red-500/20 text-red-400">
               <AlertTriangle size={14} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-red-300">Execution Failed</p>
-              <p className="text-[11px] font-mono text-red-400/70">{latestError?.data.label || 'Unknown node'}</p>
+              <p className="text-sm font-semibold text-red-300 [data-theme=light]:text-red-800">Execution Failed</p>
+              <p className="text-[11px] font-mono text-red-400/70 [data-theme=light]:text-red-600">{latestError?.data.label || 'Unknown node'}</p>
             </div>
           </div>
-          <Button variant="ghost" size="xs" onClick={handleCancel} aria-label="Cancel execution">
-            <X size={12} className="text-red-400" />
-          </Button>
+          <Tooltip content="Cancel execution" side="left" delay={200}>
+            <Button variant="ghost" size="xs" onClick={handleCancel} aria-label="Cancel execution">
+              <X size={12} className="text-red-400" />
+            </Button>
+          </Tooltip>
         </div>
 
         {/* Error Message */}

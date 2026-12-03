@@ -27,6 +27,7 @@ export function AppShell() {
     setSidebarOpen,
     setSidebarCollapsed,
     resetWorkflow,
+    selectedNodeId,
     setSelectedNodeId,
   } = useWorkflowStore();
   const [showShortcuts, setShowShortcuts] = useState(false);
@@ -67,29 +68,25 @@ export function AppShell() {
   ]);
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-[var(--color-bg)]">
-      {/* Sidebar */}
-      <Sidebar
-        isOpen={sidebarOpen}
-        onClose={() => useWorkflowStore.getState().setSidebarOpen(false)}
-        collapsible
-        collapsed={sidebarCollapsed}
-        onCollapseChange={useWorkflowStore.getState().setSidebarCollapsed}
-        width={280}
-      >
-        <SidebarContent isCollapsed={sidebarCollapsed} />
-      </Sidebar>
+    <div className="flex flex-col h-dvh w-screen overflow-hidden bg-[var(--color-bg)]">
+      {/* Top Bar */}
+      <TopBar />
 
-      {/* Main content area */}
-      <main className={cn(
-        'flex-1 flex flex-col overflow-hidden transition-all duration-300',
-        sidebarCollapsed ? 'lg:ml-16' : 'lg:ml-[280px]'
-      )}>
-        {/* Top Bar */}
-        <TopBar />
+      {/* Workspace Body: Sidebar + Canvas */}
+      <div className="flex-1 flex min-h-0 overflow-hidden">
+        <Sidebar
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+          collapsible
+          collapsed={sidebarCollapsed}
+          onCollapseChange={setSidebarCollapsed}
+          width={280}
+        >
+          <SidebarContent isCollapsed={sidebarCollapsed} />
+        </Sidebar>
 
-        {/* Canvas Area */}
-        <div className="flex-1 relative overflow-hidden">
+        {/* Main Canvas Area */}
+        <main className="flex-1 relative min-w-0 min-h-0 overflow-hidden">
           <WorkflowCanvas />
 
           {/* Canvas Toolbar */}
@@ -103,9 +100,9 @@ export function AppShell() {
 
           {/* Node Settings Modal */}
           <NodeSettingsModal
-            isOpen={!!useWorkflowStore.getState().selectedNodeId}
-            onClose={() => useWorkflowStore.getState().setSelectedNodeId(null)}
-            nodeId={useWorkflowStore.getState().selectedNodeId}
+            isOpen={!!selectedNodeId}
+            onClose={() => setSelectedNodeId(null)}
+            nodeId={selectedNodeId}
           />
 
           {/* Confirm Dialog */}
@@ -123,8 +120,8 @@ export function AppShell() {
             onClose={() => setShowShortcuts(false)}
             shortcuts={shortcuts}
           />
-        </div>
-      </main>
+        </main>
+      </div>
 
       {/* Status Footer */}
       <StatusFooter />
