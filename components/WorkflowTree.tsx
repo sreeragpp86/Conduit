@@ -34,10 +34,10 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
 
   const getNodeIcon = (type: string) => {
     switch (type) {
-      case 'promptNode': return <Zap size={14} className="text-violet-400" />;
-      case 'llmNode': return <Brain size={14} className="text-blue-400" />;
-      case 'outputNode': return <FileOutput size={14} className="text-emerald-400" />;
-      default: return <Link size={14} className="text-white/40" />;
+      case 'promptNode': return <Zap size={14} className="text-[var(--color-prompt)]" />;
+      case 'llmNode': return <Brain size={14} className="text-[var(--color-llm)]" />;
+      case 'outputNode': return <FileOutput size={14} className="text-[var(--color-output)]" />;
+      default: return <Link size={14} className="text-[var(--color-fg-muted)]" />;
     }
   };
 
@@ -52,10 +52,10 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'COMPLETED': return <CheckCircle size={10} className="text-emerald-400" />;
-      case 'RUNNING': return <Loader2 size={10} className="text-amber-400 animate-spin" />;
-      case 'ERROR': return <AlertCircle size={10} className="text-red-400" />;
-      default: return <span className="w-2 h-2 rounded-full border border-white/20" />;
+      case 'COMPLETED': return <CheckCircle size={10} className="text-[var(--color-success)]" />;
+      case 'RUNNING': return <Loader2 size={10} className="text-[var(--color-warning)] animate-spin" />;
+      case 'ERROR': return <AlertCircle size={10} className="text-[var(--color-danger)]" />;
+      default: return <span className="w-2 h-2 rounded-full border border-[var(--color-border-strong)]" />;
     }
   };
 
@@ -68,13 +68,13 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
     const children = childrenMap.get(nodeId) || [];
     const hasChildren = children.length > 0;
     const status = (node.data as any).status || 'IDLE';
-    const isExpanded = !isCollapsed; // Could add per-node expansion state
+    const isExpanded = !isCollapsed;
 
     return (
       <div key={nodeId} className="relative">
         {/* Connection line from parent */}
         {depth > 0 && (
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-white/5 [data-theme=light]:bg-gray-200" />
+          <div className="absolute left-4 top-0 bottom-0 w-px bg-[var(--color-border)]" />
         )}
 
         {/* Node row */}
@@ -88,7 +88,7 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
             <Tooltip content={isExpanded ? 'Collapse' : 'Expand'} side="right" delay={300}>
               <button
                 onClick={(e) => { e.stopPropagation(); /* toggle expansion */ }}
-                className="flex items-center justify-center w-5 h-5 text-white/40 hover:text-white/60 transition-colors"
+                className="flex items-center justify-center w-5 h-5 text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors"
                 aria-label={isExpanded ? 'Collapse' : 'Expand'}
               >
                 {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
@@ -99,7 +99,7 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
           {/* Drag handle */}
           {!isCollapsed && (
             <Tooltip content="Drag to reorder" side="right" delay={300}>
-              <GripVertical size={12} className="text-white/30 hover:text-white/50 cursor-grab active:cursor-grabbing" />
+              <GripVertical size={12} className="text-[var(--color-fg-subtle)] hover:text-[var(--color-fg-muted)] cursor-grab active:cursor-grabbing" />
             </Tooltip>
           )}
 
@@ -113,7 +113,7 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
             <div className="flex-1 min-w-0 flex items-center gap-2">
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-[var(--color-fg)] truncate">{nodeLabel}</p>
-                <p className="text-[9px] font-mono text-[var(--color-fg-muted)]">{getNodeTypeLabel(nodeType)}</p>
+                <p className="text-[10px] font-mono text-[var(--color-fg-muted)]">{getNodeTypeLabel(nodeType)}</p>
               </div>
               <div className="flex items-center gap-1">
                 {getStatusIcon(status)}
@@ -123,11 +123,11 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
 
           {/* Actions menu */}
           {!isCollapsed && (
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
               <Tooltip content="Settings" side="left" delay={300}>
                 <button
                   onClick={(e) => { e.stopPropagation(); setSelectedNodeId(nodeId); }}
-                  className="p-1 text-white/40 hover:text-white/60 hover:bg-white/10 rounded transition-colors"
+                  className="p-1 text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)] rounded transition-colors cursor-pointer"
                   aria-label="Settings"
                 >
                   <Settings size={12} />
@@ -136,7 +136,7 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
               <Tooltip content="Duplicate" side="left" delay={300}>
                 <button
                   onClick={(e) => { e.stopPropagation(); /* duplicate */ }}
-                  className="p-1 text-white/40 hover:text-white/60 hover:bg-white/10 rounded transition-colors"
+                  className="p-1 text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg)] rounded transition-colors cursor-pointer"
                   aria-label="Duplicate"
                 >
                   <Copy size={12} />
@@ -145,7 +145,7 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
               <Tooltip content="Delete" side="left" delay={300}>
                 <button
                   onClick={(e) => { e.stopPropagation(); onNodesDelete([node]); }}
-                  className="p-1 text-white/40 hover:text-red-400 hover:bg-red-500/10 rounded transition-colors"
+                  className="p-1 text-[var(--color-fg-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-light)] rounded transition-colors cursor-pointer"
                   aria-label="Delete"
                 >
                   <Trash2 size={12} />
@@ -168,9 +168,9 @@ export function WorkflowTree({ isCollapsed = false }: WorkflowTreeProps) {
   if (nodes.length === 0) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center text-center px-4 py-8">
-        <Link size={32} className="text-white/20 mb-3" />
-        <p className="text-sm text-white/50 mb-1">No nodes in workflow</p>
-        <p className="text-xs text-white/30">Add nodes from the palette to get started</p>
+        <Link size={32} className="text-[var(--color-fg-subtle)] mb-3 opacity-50" />
+        <p className="text-sm text-[var(--color-fg-muted)] mb-1">No nodes in workflow</p>
+        <p className="text-xs text-[var(--color-fg-subtle)]">Add nodes from the palette to get started</p>
       </div>
     );
   }

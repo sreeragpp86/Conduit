@@ -1,207 +1,144 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   Conduit Design System — CSS Custom Properties
+   Conduit Design System — Swiss Transit & Wayfinding Studio
    ============================================================================ */
 
 :root {
   /* ---------------------------------------------------------------------------
-     Color Palette — Light Theme
+     Color Palette — Daylight Station Ivory (Default)
      --------------------------------------------------------------------------- */
-  --color-bg: #fafafa;
+  --color-bg: #f6f5f0;
   --color-bg-elevated: #ffffff;
-  --color-bg-subtle: #f4f4f5;
-  --color-fg: #18181b;
-  --color-fg-muted: #71717a;
-  --color-fg-subtle: #a1a1aa;
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
-  --color-border-focus: #7c3aed;
+  --color-bg-subtle: #eceae2;
+  --color-fg: #171717;
+  --color-fg-muted: #52524e;
+  --color-fg-subtle: #6e6d67;
+  --color-border: #d6d4cc;
+  --color-border-strong: #171717;
+  --color-border-focus: #d9381e;
+  --color-canvas-dot: #d0cec4;
 
-  /* Brand colors */
-  --color-primary: #7c3aed;
-  --color-primary-hover: #6d28d9;
-  --color-primary-light: #ede9fe;
+  /* Brand & Signal Colors (Zero purple/blue AI gradients) */
+  --color-primary: #d9381e;
+  --color-primary-hover: #b92b14;
+  --color-primary-light: #fdece9;
   --color-primary-fg: #ffffff;
 
-  --color-secondary: #2563eb;
-  --color-secondary-hover: #1d4ed8;
-  --color-secondary-light: #dbeafe;
+  --color-secondary: #1d4ed8;
+  --color-secondary-hover: #1e40af;
+  --color-secondary-light: #eff6ff;
   --color-secondary-fg: #ffffff;
 
-  --color-accent: #059669;
-  --color-accent-hover: #047857;
-  --color-accent-light: #d1fae5;
+  --color-accent: #15803d;
+  --color-accent-hover: #166534;
+  --color-accent-light: #ecfdf3;
   --color-accent-fg: #ffffff;
 
-  /* Semantic colors */
-  --color-success: #059669;
-  --color-success-light: #d1fae5;
+  /* Semantic Status Colors */
+  --color-success: #15803d;
+  --color-success-light: #ecfdf3;
   --color-success-fg: #ffffff;
 
-  --color-warning: #d97706;
+  --color-warning: #b45309;
   --color-warning-light: #fef3c7;
   --color-warning-fg: #ffffff;
 
   --color-danger: #dc2626;
-  --color-danger-light: #fee2e2;
+  --color-danger-light: #fef2f2;
   --color-danger-fg: #ffffff;
 
-  --color-info: #0284c7;
-  --color-info-light: #e0f2fe;
+  --color-info: #1d4ed8;
+  --color-info-light: #eff6ff;
   --color-info-fg: #ffffff;
 
-  /* Node type colors */
-  --color-prompt: #7c3aed;
-  --color-prompt-light: #ede9fe;
-  --color-llm: #2563eb;
-  --color-llm-light: #dbeafe;
-  --color-output: #059669;
-  --color-output-light: #d1fae5;
+  /* Node Signal Line Colors */
+  --color-prompt: #d9381e;
+  --color-prompt-light: #fdece9;
+  --color-llm: #1d4ed8;
+  --color-llm-light: #eff6ff;
+  --color-output: #15803d;
+  --color-output-light: #ecfdf3;
 
-  /* ---------------------------------------------------------------------------
-     Spacing Scale
-     --------------------------------------------------------------------------- */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
+  /* Easing Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* ---------------------------------------------------------------------------
-     Border Radius
-     --------------------------------------------------------------------------- */
-  --radius-none: 0;
-  --radius-sm: 0.25rem;   /* 4px */
-  --radius-md: 0.375rem;  /* 6px */
-  --radius-lg: 0.5rem;    /* 8px */
-  --radius-xl: 0.75rem;   /* 12px */
-  --radius-2xl: 1rem;     /* 16px */
-  --radius-full: 9999px;
+  /* Shadows — crisp offset + soft blur */
+  --shadow-sm: 0 1px 2px 0 rgb(23 23 23 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(23 23 23 / 0.08), 0 1px 3px 0 rgb(23 23 23 / 0.05);
+  --shadow-lg: 0 12px 24px -4px rgb(23 23 23 / 0.10), 0 4px 8px -2px rgb(23 23 23 / 0.05);
+  --shadow-xl: 0 20px 32px -6px rgb(23 23 23 / 0.14), 0 6px 12px -4px rgb(23 23 23 / 0.06);
+  --shadow-2xl: 0 25px 48px -12px rgb(23 23 23 / 0.22);
 
-  /* ---------------------------------------------------------------------------
-     Shadows
-     --------------------------------------------------------------------------- */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-
-  /* ---------------------------------------------------------------------------
-     Typography
-     --------------------------------------------------------------------------- */
+  /* Typography */
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --text-xs: 0.75rem;     /* 12px */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 1rem;      /* 16px */
-  --text-lg: 1.125rem;    /* 18px */
-  --text-xl: 1.25rem;     /* 20px */
-  --text-2xl: 1.5rem;     /* 24px */
-  --text-3xl: 1.875rem;   /* 30px */
-
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
-
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  /* ---------------------------------------------------------------------------
-     Transitions
-     --------------------------------------------------------------------------- */
-  --transition-fast: 100ms ease;
-  --transition-normal: 200ms ease;
-  --transition-slow: 300ms ease;
-
-  /* ---------------------------------------------------------------------------
-     Breakpoints (for reference in container queries)
-     --------------------------------------------------------------------------- */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
-
-  /* ---------------------------------------------------------------------------
-     Z-Index Scale
-     --------------------------------------------------------------------------- */
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-fixed: 300;
-  --z-modal-backdrop: 400;
-  --z-modal: 500;
-  --z-popover: 600;
-  --z-tooltip: 700;
-  --z-toast: 800;
+  /* Transitions */
+  --transition-fast: 125ms var(--ease-out);
+  --transition-normal: 180ms var(--ease-out);
+  --transition-slow: 260ms var(--ease-out);
 }
 
 /* ---------------------------------------------------------------------------
-   Dark Theme
+   Dark Theme — Matte Railway Slate
    --------------------------------------------------------------------------- */
 [data-theme="dark"] {
-  --color-bg: #09090b;
-  --color-bg-elevated: #121214;
-  --color-bg-subtle: #18181b;
-  --color-fg: #fafafa;
-  --color-fg-muted: #a1a1aa;
-  --color-fg-subtle: #71717a;
-  --color-border: #27272a;
-  --color-border-strong: #3f3f46;
-  --color-border-focus: #a78bfa;
+  --color-bg: #131417;
+  --color-bg-elevated: #1b1c20;
+  --color-bg-subtle: #24262b;
+  --color-fg: #f3f2ed;
+  --color-fg-muted: #a8a69e;
+  --color-fg-subtle: #84827a;
+  --color-border: #2e3037;
+  --color-border-strong: #525560;
+  --color-border-focus: #e2533b;
+  --color-canvas-dot: #272930;
 
-  --color-primary: #a78bfa;
-  --color-primary-hover: #c084fc;
-  --color-primary-light: #3b1f6b;
-  --color-primary-fg: #18181b;
+  --color-primary: #e2533b;
+  --color-primary-hover: #ee6852;
+  --color-primary-light: #3a1c17;
+  --color-primary-fg: #ffffff;
 
   --color-secondary: #60a5fa;
   --color-secondary-hover: #93c5fd;
-  --color-secondary-light: #1e3a5f;
-  --color-secondary-fg: #18181b;
+  --color-secondary-light: #172554;
+  --color-secondary-fg: #131417;
 
   --color-accent: #34d399;
   --color-accent-hover: #6ee7b7;
   --color-accent-light: #064e3b;
-  --color-accent-fg: #18181b;
+  --color-accent-fg: #131417;
 
   --color-success: #34d399;
   --color-success-light: #064e3b;
-  --color-success-fg: #18181b;
+  --color-success-fg: #131417;
 
   --color-warning: #fbbf24;
-  --color-warning-light: #78350f;
-  --color-warning-fg: #18181b;
+  --color-warning-light: #451a03;
+  --color-warning-fg: #131417;
 
   --color-danger: #f87171;
-  --color-danger-light: #7f1d1d;
-  --color-danger-fg: #18181b;
+  --color-danger-light: #450a0a;
+  --color-danger-fg: #131417;
 
-  --color-info: #38bdf8;
-  --color-info-light: #164e63;
-  --color-info-fg: #18181b;
+  --color-info: #60a5fa;
+  --color-info-light: #172554;
+  --color-info-fg: #131417;
 
-  --color-prompt: #a78bfa;
-  --color-prompt-light: #3b1f6b;
+  --color-prompt: #e2533b;
+  --color-prompt-light: #3a1c17;
   --color-llm: #60a5fa;
-  --color-llm-light: #1e3a5f;
+  --color-llm-light: #172554;
   --color-output: #34d399;
   --color-output-light: #064e3b;
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 6px 16px -2px rgb(0 0 0 / 0.45), 0 2px 4px -1px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 12px 28px -4px rgb(0 0 0 / 0.55);
+  --shadow-xl: 0 20px 36px -6px rgb(0 0 0 / 0.65);
+  --shadow-2xl: 0 28px 56px -12px rgb(0 0 0 / 0.75);
 }
 
 /* ---------------------------------------------------------------------------
@@ -222,8 +159,9 @@ body {
   background-color: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  caret-color: var(--color-primary);
   min-height: 100vh;
 }
 
@@ -242,6 +180,21 @@ body {
 [data-theme="dark"] ::selection {
   background-color: var(--color-primary);
   color: var(--color-primary-fg);
+}
+
+/* Tabular numerals for telemetry & counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Scrollbar */

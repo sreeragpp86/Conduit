@@ -44,15 +44,15 @@ function LlmNodeComponent({ id, data, ...props }: NodeProps<LlmFlowNode>) {
     <BaseNode<LlmNodeData>
       {...props}
       data={data}
-      nodeColor="#2563EB"
+      nodeColor="var(--color-llm)"
       statusColor="amber"
       sourcePosition={Position.Right}
       targetPosition={Position.Left}
       header={
         <NodeHeader
           icon={<Cpu size={14} />}
-          iconBgColor="#2563EB"
-          iconColor="#60A5FA"
+          iconBgColor="var(--color-llm-light)"
+          iconColor="var(--color-llm)"
           label={data.label}
           typeLabel="llm_inference"
           status={data.status}
@@ -101,10 +101,10 @@ function LlmNodeComponent({ id, data, ...props }: NodeProps<LlmFlowNode>) {
         {/* Model Info Badge */}
         {currentModel && (
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400/80 text-[10px] font-mono">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--color-llm-light)] border border-[var(--color-llm)]/20 text-[var(--color-llm)] text-[10px] font-mono font-medium">
               <Sparkles size={10} />
               {currentModel.label}
-              <span className="text-[9px] text-blue-500/60 ml-1">({currentModel.provider})</span>
+              <span className="opacity-70 ml-0.5">({currentModel.provider})</span>
             </span>
           </div>
         )}

@@ -41,16 +41,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             className={cn(
               'block text-xs font-mono uppercase tracking-wider mb-1.5',
-              error ? 'text-red-400/80' : 'text-white/60'
+              error ? 'text-[var(--color-danger)]' : 'text-[var(--color-fg-muted)]'
             )}
           >
             {label}
-            {required && <span className="text-red-400 ml-1" aria-hidden="true">*</span>}
+            {required && <span className="text-[var(--color-danger)] ml-1" aria-hidden="true">*</span>}
           </label>
         )}
         <div className="relative">
           {leftIcon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" aria-hidden="true">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-fg-subtle)] pointer-events-none" aria-hidden="true">
               {leftIcon}
             </div>
           )}
@@ -62,32 +62,33 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={describedBy}
             className={cn(
-              'w-full rounded-lg bg-white/[0.04] border text-white/90 placeholder-white/20',
-              'text-xs font-mono transition-all duration-200',
+              'w-full rounded-lg bg-[var(--color-bg-subtle)] border text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)]',
+              'text-xs font-mono transition-[border-color,box-shadow,background-color] duration-150',
               'focus:outline-none focus:ring-2 focus:ring-offset-0',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               leftIcon ? 'pl-10' : 'px-3',
               rightIcon ? 'pr-10' : 'px-3',
               'py-2',
               error
-                ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                : 'border-white/10 hover:border-white/20 focus:border-violet-500/60 focus:ring-violet-500/20 [data-theme="light"]:border-gray-200 [data-theme="light"]:hover:border-gray-300 [data-theme="light"]:focus:border-violet-500'
+                ? 'border-[var(--color-danger)] focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)]/15'
+                : 'border-[var(--color-border)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-border-focus)] focus:ring-[var(--color-primary)]/15',
+              className
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" aria-hidden="true">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-fg-subtle)]" aria-hidden="true">
               {rightIcon}
             </div>
           )}
         </div>
         {error && (
-          <p id={errorId} className="mt-1.5 text-xs text-red-400/80" role="alert">
+          <p id={errorId} className="mt-1.5 text-xs text-[var(--color-danger)]" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={helperId} className="mt-1.5 text-xs text-white/40">
+          <p id={helperId} className="mt-1.5 text-xs text-[var(--color-fg-muted)]">
             {helperText}
           </p>
         )}

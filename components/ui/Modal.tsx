@@ -94,7 +94,7 @@ export function Modal({
       {/* Overlay */}
       <div
         ref={overlayRef}
-        className="fixed inset-0 z-[400] bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+        className="fixed inset-0 z-[400] bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -104,7 +104,7 @@ export function Modal({
         ref={contentRef}
         tabIndex={-1}
         className={cn(
-          'fixed z-[500] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full',
+          'fixed z-[500] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)]',
           'animate-in slide-in-from-bottom duration-200',
           sizeStyles[size]
         )}
@@ -114,15 +114,15 @@ export function Modal({
         aria-describedby={description ? `${title}-description` : undefined}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative rounded-2xl bg-white/5 border border-white/10 shadow-2xl shadow-black/80 p-6[data-theme=light]:bg-white [data-theme=light]:border-gray-200">
+        <div className="relative rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] shadow-2xl p-6">
           {/* Header */}
-          <div className="flex items-start justify-between border-b border-white/5 pb-4 mb-4 [data-theme=light]:border-gray-100">
+          <div className="flex items-start justify-between border-b border-[var(--color-border)] pb-4 mb-4">
             <div>
-              <h2 id={`${title}-title`} className="text-sm font-semibold tracking-tight text-white [data-theme=light]:text-gray-900">
+              <h2 id={`${title}-title`} className="text-sm font-semibold tracking-tight text-[var(--color-fg)]">
                 {title}
               </h2>
               {description && (
-                <p id={`${title}-description`} className="mt-1 text-[11px] font-mono text-white/40 [data-theme=light]:text-gray-500">
+                <p id={`${title}-description`} className="mt-1 text-xs font-mono text-[var(--color-fg-muted)]">
                   {description}
                 </p>
               )}
@@ -130,7 +130,7 @@ export function Modal({
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-white/40 hover:text-white/80 hover:bg-white/5 [data-theme=light]:text-gray-400 [data-theme=light]:hover:text-gray-600 [data-theme=light]:hover:bg-gray-100 transition-colors"
+                className="p-1.5 rounded-lg text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg-subtle)] transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X size={16} />

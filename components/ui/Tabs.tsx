@@ -77,7 +77,7 @@ export function TabsTrigger({
       onClick={() => !disabled && onValueChange(value)}
       className={cn(
         'inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium transition-all',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]',
         'disabled:pointer-events-none disabled:opacity-50',
         isActive
           ? 'bg-white/10 [data-theme=light]:bg-white text-[var(--color-fg)] shadow-sm'

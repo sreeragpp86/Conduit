@@ -66,11 +66,11 @@ function applyTheme(resolvedTheme: ResolvedTheme) {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      theme: 'system',
+      theme: 'light',
       resolvedTheme: 'light',
 
       setTheme: (theme: Theme) => {
-        const nextTheme = isValidTheme(theme) ? theme : 'system';
+        const nextTheme = isValidTheme(theme) ? theme : 'light';
         const resolved = resolveTheme(nextTheme);
         applyTheme(resolved);
         set({ theme: nextTheme, resolvedTheme: resolved });
@@ -88,7 +88,7 @@ export const useThemeStore = create<ThemeState>()(
         if (typeof window === 'undefined') return;
 
         const currentTheme = get().theme;
-        const initialTheme = isValidTheme(currentTheme) ? currentTheme : 'system';
+        const initialTheme = isValidTheme(currentTheme) ? currentTheme : 'light';
         const resolved = resolveTheme(initialTheme);
 
         applyTheme(resolved);

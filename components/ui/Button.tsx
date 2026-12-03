@@ -31,42 +31,32 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const baseStyles = `
       inline-flex items-center justify-center gap-2 font-medium rounded-lg
-      transition-all duration-200 ease-out
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-[var(--ease-out)]
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]
       disabled:opacity-50 disabled:cursor-not-allowed
-      active:scale-[0.98]
+      active:scale-[0.97] cursor-pointer
     `;
 
     const variantStyles = {
       primary: `
-        bg-gradient-to-r from-violet-600 to-blue-600 text-white
-        hover:from-violet-500 hover:to-blue-500
-        shadow-lg shadow-violet-500/25 hover:shadow-violet-500/35
-        focus-visible:ring-violet-500/50
+        bg-[var(--color-primary)] text-[var(--color-primary-fg)]
+        hover:bg-[var(--color-primary-hover)]
+        shadow-sm
       `,
       secondary: `
-        bg-white/10 text-white/90 border border-white/10
-        hover:bg-white/15 hover:border-white/20
-        focus-visible:ring-white/30
-        [data-theme="light"]:bg-gray-100 [data-theme="light"]:text-gray-900 [data-theme="light"]:border-gray-200
-        [data-theme="light"]:hover:bg-gray-200 [data-theme="light"]:hover:border-gray-300
+        bg-[var(--color-bg-subtle)] text-[var(--color-fg)] border border-[var(--color-border)]
+        hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-elevated)]
       `,
       ghost: `
-        text-white/70 hover:text-white hover:bg-white/5
-        [data-theme="light"]:text-gray-700 [data-theme="light"]:hover:text-gray-900 [data-theme="light"]:hover:bg-gray-100
-        focus-visible:ring-white/30
+        text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg-subtle)]
       `,
       danger: `
-        bg-gradient-to-r from-red-600 to-rose-600 text-white
-        hover:from-red-500 hover:to-rose-500
-        shadow-lg shadow-red-500/25 hover:shadow-red-500/35
-        focus-visible:ring-red-500/50
+        bg-[var(--color-danger)] text-[var(--color-danger-fg)]
+        hover:opacity-90 shadow-sm
       `,
       outline: `
-        border-2 border-violet-500/50 text-violet-400 bg-transparent
-        hover:bg-violet-500/10 hover:border-violet-500
-        [data-theme="light"]:border-violet-600 [data-theme="light"]:text-violet-600 [data-theme="light"]:hover:bg-violet-50
-        focus-visible:ring-violet-500/50
+        border border-[var(--color-border-strong)] text-[var(--color-fg)] bg-transparent
+        hover:bg-[var(--color-bg-subtle)]
       `,
     };
 

@@ -118,11 +118,11 @@ export function Tooltip({
         transform: transformBySide[side],
       }}
       className={cn(
-        'fixed z-[700] pointer-events-none px-2.5 py-1.5 rounded-lg',
-        'bg-zinc-900/95 [data-theme=light]:bg-gray-900 backdrop-blur-md',
-        'border border-white/15 [data-theme=light]:border-gray-700',
-        'text-white text-xs font-mono whitespace-nowrap',
-        'shadow-xl shadow-black/50'
+        'fixed z-[700] pointer-events-none px-2.5 py-1 rounded-md',
+        'bg-[#171717] text-[#F6F5F0] [data-theme=dark]:bg-[#F3F2ED] [data-theme=dark]:text-[#131417]',
+        'border border-black/10 [data-theme=dark]:border-white/15',
+        'text-[11px] font-mono font-medium whitespace-nowrap',
+        'shadow-md'
       )}
     >
       {content}

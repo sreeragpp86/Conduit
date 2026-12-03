@@ -50,9 +50,8 @@ export function ToastComponent({ toast, onClose }: ToastProps) {
       aria-live="polite"
       className={cn(
         'flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg',
-        'animate-in slide-in-from-right duration-300',
-        'bg-white/5 dark:bg-white/5 [data-theme=light]:bg-white',
-        'backdrop-blur-xl',
+        'animate-in slide-in-from-right duration-200',
+        'bg-[var(--color-bg-elevated)]',
         bgColors[toast.type]
       )}
     >
@@ -60,11 +59,11 @@ export function ToastComponent({ toast, onClose }: ToastProps) {
         <Icon size={16} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-white/90 [data-theme=light]:text-gray-900">{toast.message}</p>
+        <p className="text-sm text-[var(--color-fg)]">{toast.message}</p>
         {toast.action && (
           <button
             onClick={toast.action.onClick}
-            className="mt-2 text-xs font-medium text-violet-400 hover:text-violet-300 [data-theme=light]:text-violet-600 [data-theme=light]:hover:text-violet-500 underline"
+            className="mt-2 text-xs font-medium text-[var(--color-primary)] hover:underline cursor-pointer"
           >
             {toast.action.label}
           </button>
@@ -72,7 +71,7 @@ export function ToastComponent({ toast, onClose }: ToastProps) {
       </div>
       <button
         onClick={() => onClose(toast.id)}
-        className="flex-shrink-0 p-1 rounded-lg text-white/40 hover:text-white/80 hover:bg-white/5 [data-theme=light]:text-gray-400 [data-theme=light]:hover:text-gray-600 [data-theme=light]:hover:bg-gray-100 transition-colors"
+        className="flex-shrink-0 p-1 rounded-lg text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg-subtle)] transition-colors cursor-pointer"
         aria-label="Dismiss"
       >
         <X size={14} />

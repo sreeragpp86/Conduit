@@ -88,7 +88,7 @@ const defaultEdges: Edge[] = [
     target: 'llm-1',
     type: 'smoothstep',
     animated: false,
-    style: { stroke: '#52525B', strokeWidth: 2 },
+    style: { stroke: '#8C8A82', strokeWidth: 2 },
   },
   {
     id: 'e-llm-output',
@@ -96,7 +96,7 @@ const defaultEdges: Edge[] = [
     target: 'output-1',
     type: 'smoothstep',
     animated: false,
-    style: { stroke: '#52525B', strokeWidth: 2 },
+    style: { stroke: '#8C8A82', strokeWidth: 2 },
   },
 ];
 
@@ -199,7 +199,7 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
           ...connection,
           type: 'smoothstep',
           animated: false,
-          style: { stroke: '#52525B', strokeWidth: 2 },
+          style: { stroke: '#8C8A82', strokeWidth: 2 },
         },
         state.edges
       ),
@@ -332,7 +332,8 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
         animated,
         style: {
           ...e.style,
-          stroke: animated ? '#10B981' : '#52525B',
+          stroke: animated ? '#D9381E' : '#8C8A82',
+          strokeWidth: animated ? 2.5 : 2,
         },
       })),
     })),
@@ -366,7 +367,7 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
       edges: state.edges.map((e) => ({
         ...e,
         animated: false,
-        style: { ...e.style, stroke: '#52525B' },
+        style: { ...e.style, stroke: '#8C8A82', strokeWidth: 2 },
       })),
       isExecuting: false,
     })),

@@ -30,13 +30,13 @@ const nodeTypes: NodeTypes = {
 const nodeColor = (node: Node) => {
   switch (node.type) {
     case 'promptNode':
-      return '#7C3AED';
+      return '#D9381E';
     case 'llmNode':
-      return '#2563EB';
+      return '#1D4ED8';
     case 'outputNode':
-      return '#059669';
+      return '#15803D';
     default:
-      return '#52525B';
+      return '#73726C';
   }
 };
 
@@ -124,24 +124,24 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
         edgesFocusable={true}
         defaultEdgeOptions={{
           type: 'smoothstep',
-          style: { stroke: '#52525B', strokeWidth: 2 },
+          style: { stroke: '#8C8A82', strokeWidth: 2 },
         }}
         proOptions={{ hideAttribution: true }}
       >
         {showGrid && (
           <Background
-            variant={BackgroundVariant.Dots}
-            gap={20}
-            size={1}
-            color="#27272A"
+            variant={BackgroundVariant.Lines}
+            gap={24}
+            lineWidth={1}
+            color="var(--color-canvas-dot)"
           />
         )}
 
         {showMiniMap && (
           <MiniMap
             nodeColor={nodeColor}
-            maskColor="rgba(9,9,11,0.85)"
-            className="!bg-[var(--color-bg-elevated)] !border-[var(--color-border)] !rounded-xl !shadow-xl overflow-hidden"
+            maskColor="rgba(120,118,110,0.12)"
+            className="!bg-[var(--color-bg-elevated)] !border-[var(--color-border)] !rounded-xl !shadow-md overflow-hidden"
             position="bottom-left"
             pannable
             zoomable
@@ -150,8 +150,8 @@ export const WorkflowCanvas = forwardRef<WorkflowCanvasRef, {}>((_, ref) => {
 
         {/* Live Node & Edge Telemetry Badge */}
         <Panel position="top-right">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--color-bg-elevated)]/80 border border-[var(--color-border)] backdrop-blur-md">
-            <span className="text-[10px] font-mono text-[var(--color-fg-subtle)]">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border)] shadow-sm">
+            <span className="text-[11px] font-mono tabular-nums text-[var(--color-fg-muted)]">
               {nodes.length} node{nodes.length !== 1 ? 's' : ''} · {edges.length} edge{edges.length !== 1 ? 's' : ''}
             </span>
           </div>

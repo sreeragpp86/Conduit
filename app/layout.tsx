@@ -16,7 +16,7 @@ const THEME_INIT_SCRIPT = `
   (function() {
     try {
       var raw = localStorage.getItem('conduit_theme');
-      var theme = 'system';
+      var theme = 'light';
       if (raw === 'light' || raw === 'dark' || raw === 'system') {
         theme = raw;
       } else if (raw && raw.length <= 1024) {

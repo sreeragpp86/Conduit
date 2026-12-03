@@ -48,7 +48,7 @@ export function ErrorToast() {
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className={cn(
           'absolute bottom-4 left-4 z-[100] w-80',
-          'bg-red-950/90 [data-theme=light]:bg-red-50 backdrop-blur-xl border border-red-500/30 rounded-xl shadow-2xl',
+          'bg-[var(--color-bg-elevated)] border border-[var(--color-danger)]/40 rounded-xl shadow-[var(--shadow-lg)]',
           'overflow-hidden'
         )}
         role="alert"
@@ -56,26 +56,26 @@ export function ErrorToast() {
         aria-label="Execution error"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-red-500/30 bg-red-500/10">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-danger)]/20 bg-[var(--color-danger-light)]">
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-red-500/20 text-red-400">
+            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-danger)]/15 text-[var(--color-danger)]">
               <AlertTriangle size={14} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-red-300 [data-theme=light]:text-red-800">Execution Failed</p>
-              <p className="text-[11px] font-mono text-red-400/70 [data-theme=light]:text-red-600">{latestError?.data.label || 'Unknown node'}</p>
+              <p className="text-sm font-semibold text-[var(--color-danger)]">Execution Failed</p>
+              <p className="text-[11px] font-mono text-[var(--color-fg-muted)]">{latestError?.data.label || 'Unknown node'}</p>
             </div>
           </div>
           <Tooltip content="Cancel execution" side="left" delay={200}>
             <Button variant="ghost" size="xs" onClick={handleCancel} aria-label="Cancel execution">
-              <X size={12} className="text-red-400" />
+              <X size={12} className="text-[var(--color-danger)]" />
             </Button>
           </Tooltip>
         </div>
 
         {/* Error Message */}
         <div className="px-4 py-3">
-          <p className="text-sm text-white/90 mb-3">{latestError?.data.error || 'An unknown error occurred during execution'}</p>
+          <p className="text-sm text-[var(--color-fg)] mb-3">{latestError?.data.error || 'An unknown error occurred during execution'}</p>
 
           {/* Actions */}
           <div className="flex items-center gap-2">

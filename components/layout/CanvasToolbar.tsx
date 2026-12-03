@@ -52,7 +52,7 @@ export function CanvasToolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className={cn(showMiniMap && 'bg-white/10 [data-theme=light]:bg-gray-100 text-[var(--color-fg)]')}
+          className={cn(showMiniMap && 'bg-[var(--color-bg-subtle)] text-[var(--color-fg)]')}
           onClick={toggleMiniMap}
           aria-label={showMiniMap ? 'Hide mini-map' : 'Show mini-map'}
           aria-pressed={showMiniMap}
@@ -65,7 +65,7 @@ export function CanvasToolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className={cn(showGrid && 'bg-white/10 [data-theme=light]:bg-gray-100 text-[var(--color-fg)]')}
+          className={cn(showGrid && 'bg-[var(--color-bg-subtle)] text-[var(--color-fg)]')}
           onClick={toggleGrid}
           aria-label={showGrid ? 'Hide grid' : 'Show grid'}
           aria-pressed={showGrid}
@@ -78,7 +78,7 @@ export function CanvasToolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className={cn(snapToGrid && 'bg-violet-500/20 text-violet-400')}
+          className={cn(snapToGrid && 'bg-[var(--color-primary-light)] text-[var(--color-primary)]')}
           onClick={toggleSnapToGrid}
           aria-label={snapToGrid ? 'Disable snap to grid' : 'Enable snap to grid'}
           aria-pressed={snapToGrid}

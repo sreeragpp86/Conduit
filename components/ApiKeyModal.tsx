@@ -52,7 +52,7 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
         <div className="space-y-4">
           {/* Groq API Key */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[var(--color-fg-muted)] mb-2">
               Groq API Key
             </label>
             <div className="relative">
@@ -61,12 +61,12 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
                 value={groqKey}
                 onChange={(e) => setGroqKey(e.target.value)}
                 placeholder="gsk_..."
-                leftIcon={<Key size={14} className="text-white/40" />}
+                leftIcon={<Key size={14} className="text-[var(--color-fg-subtle)]" />}
                 rightIcon={
                   <button
                     type="button"
                     onClick={() => setShowGroq(!showGroq)}
-                    className="text-white/40 hover:text-white/60 transition-colors"
+                    className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
                     aria-label={showGroq ? 'Hide key' : 'Show key'}
                   >
                     {showGroq ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -75,14 +75,14 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
                 className="pr-12"
               />
             </div>
-            <p className="mt-1.5 text-[11px] text-white/40">
-              Get your key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:underline">Groq Console</a>
+            <p className="mt-1.5 text-[11px] text-[var(--color-fg-muted)]">
+              Get your key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">Groq Console</a>
             </p>
           </div>
 
           {/* Gemini API Key */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white/60 mb-2">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[var(--color-fg-muted)] mb-2">
               Gemini API Key
             </label>
             <div className="relative">
@@ -91,12 +91,12 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
                 value={geminiKey}
                 onChange={(e) => setGeminiKey(e.target.value)}
                 placeholder="AIza..."
-                leftIcon={<Key size={14} className="text-white/40" />}
+                leftIcon={<Key size={14} className="text-[var(--color-fg-subtle)]" />}
                 rightIcon={
                   <button
                     type="button"
                     onClick={() => setShowGemini(!showGemini)}
-                    className="text-white/40 hover:text-white/60 transition-colors"
+                    className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
                     aria-label={showGemini ? 'Hide key' : 'Show key'}
                   >
                     {showGemini ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -105,8 +105,8 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
                 className="pr-12"
               />
             </div>
-            <p className="mt-1.5 text-[11px] text-white/40">
-              Get your key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:underline">Google AI Studio</a>
+            <p className="mt-1.5 text-[11px] text-[var(--color-fg-muted)]">
+              Get your key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-[var(--color-primary)] hover:underline">Google AI Studio</a>
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export function ApiKeyModal({ isOpen, onClose }: ApiKeyModalProps) {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--color-success-light)] border border-[var(--color-success)]/25 text-[var(--color-success)] text-sm"
             >
               <Check size={14} />
               <span>API keys saved successfully</span>

@@ -42,10 +42,10 @@ export function KeyboardShortcutsHelp({ isOpen, onClose, shortcuts }: KeyboardSh
                 aria-selected={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
                 className={cn(
-                  'px-3 py-1.5 rounded-lg text-xs font-mono transition-all',
+                  'px-3 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer',
                   activeCategory === category
-                    ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30'
-                    : 'text-white/50 hover:text-white/70 hover:bg-white/5'
+                    ? 'bg-[var(--color-primary-light)] text-[var(--color-primary)] border border-[var(--color-primary)]/30 font-semibold'
+                    : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] hover:bg-[var(--color-bg-subtle)]'
                 )}
               >
                 {category}
@@ -58,22 +58,20 @@ export function KeyboardShortcutsHelp({ isOpen, onClose, shortcuts }: KeyboardSh
             {filteredShortcuts.map((shortcut, index) => (
               <motion.div
                 key={`${shortcut.category}-${index}`}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.02 }}
-                className="flex items-center justify-between gap-4 px-3 py-2 rounded-lg bg-[var(--color-bg-subtle)]/50 hover:bg-[var(--color-bg-subtle)] transition-colors"
+                className="flex items-center justify-between gap-4 px-3 py-2 rounded-lg bg-[var(--color-bg-subtle)] hover:bg-[var(--color-bg)] border border-[var(--color-border)] transition-colors"
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <span className="text-xs text-white/40 font-mono uppercase tracking-wider hidden sm:inline">
+                  <span className="text-xs text-[var(--color-fg-subtle)] font-mono uppercase tracking-wider hidden sm:inline">
                     {shortcut.category}
                   </span>
-                  <span className="text-sm text-white/90 truncate">{shortcut.description}</span>
+                  <span className="text-sm text-[var(--color-fg)] truncate">{shortcut.description}</span>
                 </div>
                 <kbd className={cn(
                   'flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono',
-                  'bg-white/5 [data-theme=light]:bg-gray-100',
-                  'border border-white/10 [data-theme=light]:border-gray-200',
-                  'text-white/70 [data-theme=light]:text-gray-600',
+                  'bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-[var(--color-fg-muted)]',
                   'whitespace-nowrap flex-shrink-0'
                 )}>
                   {formatShortcut(shortcut)}
@@ -83,7 +81,7 @@ export function KeyboardShortcutsHelp({ isOpen, onClose, shortcuts }: KeyboardSh
           </div>
 
           {filteredShortcuts.length === 0 && (
-            <div className="text-center py-8 text-white/40">
+            <div className="text-center py-8 text-[var(--color-fg-muted)]">
               <Keyboard size={24} className="mx-auto mb-2 opacity-30" />
               <p>No shortcuts in this category</p>
             </div>

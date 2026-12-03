@@ -52,7 +52,7 @@ export function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean 
               onClick={addPromptNode}
               aria-label="Add Prompt Input"
             >
-              <FileText size={16} className="text-violet-400" />
+              <FileText size={16} className="text-[var(--color-prompt)]" />
             </Button>
           </Tooltip>
           <Tooltip content="Add LLM Agent (L)" side="right" delay={200}>
@@ -63,7 +63,7 @@ export function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean 
               onClick={addLlmNode}
               aria-label="Add LLM Agent"
             >
-              <Brain size={16} className="text-blue-400" />
+              <Brain size={16} className="text-[var(--color-llm)]" />
             </Button>
           </Tooltip>
           <Tooltip content="Add Output (O)" side="right" delay={200}>
@@ -74,7 +74,7 @@ export function SidebarContent({ isCollapsed = false }: { isCollapsed?: boolean 
               onClick={addOutputNode}
               aria-label="Add Output"
             >
-              <Terminal size={16} className="text-emerald-400" />
+              <Terminal size={16} className="text-[var(--color-output)]" />
             </Button>
           </Tooltip>
         </div>

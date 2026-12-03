@@ -33,15 +33,15 @@ function PromptNodeComponent({ id, data, ...props }: NodeProps<PromptFlowNode>) 
     <BaseNode<PromptNodeData>
       {...props}
       data={data}
-      nodeColor="#7C3AED"
+      nodeColor="var(--color-prompt)"
       statusColor="amber"
       sourcePosition={Position.Right}
       targetPosition={Position.Left}
       header={
         <NodeHeader
           icon={<AlignLeft size={14} />}
-          iconBgColor="#7C3AED"
-          iconColor="#A78BFA"
+          iconBgColor="var(--color-prompt-light)"
+          iconColor="var(--color-prompt)"
           label={data.label}
           typeLabel="prompt_input"
           status={data.status}
@@ -83,7 +83,7 @@ function PromptNodeComponent({ id, data, ...props }: NodeProps<PromptFlowNode>) 
         </div>
 
         {/* Character count */}
-        <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-fg-subtle)]">
+        <div className="flex items-center justify-between text-[10px] font-mono tabular-nums text-[var(--color-fg-subtle)]">
           <span>{data.prompt.length} characters</span>
           <span>{data.prompt.split(/\s+/).filter(Boolean).length} words</span>
         </div>

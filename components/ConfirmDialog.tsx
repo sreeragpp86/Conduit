@@ -32,22 +32,22 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const variantStyles = {
     danger: {
-      iconBg: 'bg-red-500/20',
-      iconColor: 'text-red-400',
-      buttonBg: 'bg-red-500 hover:bg-red-600',
-      border: 'border-red-500/20',
+      iconBg: 'bg-[var(--color-danger-light)]',
+      iconColor: 'text-[var(--color-danger)]',
+      buttonBg: 'bg-[var(--color-danger)] hover:opacity-90',
+      border: 'border-[var(--color-danger)]/20',
     },
     primary: {
-      iconBg: 'bg-violet-500/20',
-      iconColor: 'text-violet-400',
-      buttonBg: 'bg-violet-500 hover:bg-violet-600',
-      border: 'border-violet-500/20',
+      iconBg: 'bg-[var(--color-primary-light)]',
+      iconColor: 'text-[var(--color-primary)]',
+      buttonBg: 'bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)]',
+      border: 'border-[var(--color-primary)]/20',
     },
     warning: {
-      iconBg: 'bg-amber-500/20',
-      iconColor: 'text-amber-400',
-      buttonBg: 'bg-amber-500 hover:bg-amber-600',
-      border: 'border-amber-500/20',
+      iconBg: 'bg-[var(--color-warning-light)]',
+      iconColor: 'text-[var(--color-warning)]',
+      buttonBg: 'bg-[var(--color-warning)] hover:opacity-90',
+      border: 'border-[var(--color-warning)]/20',
     },
   };
 
@@ -73,7 +73,7 @@ export function ConfirmDialog({
               {icon || defaultIcon}
             </div>
             <div className="flex-1">
-              <p className="text-sm text-white/90">{message}</p>
+              <p className="text-sm text-[var(--color-fg)]">{message}</p>
             </div>
           </div>
 

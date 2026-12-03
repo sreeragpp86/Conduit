@@ -63,10 +63,10 @@ export function Drawer({
       {/* Drawer */}
       <div
         className={cn(
-          'relative z-[500] h-full bg-white/5 [data-theme="light"]:bg-white',
-          'border border-white/10 [data-theme="light"]:border-gray-200',
-          'shadow-2xl shadow-black/80',
-          'flex flex-col animate-in slide-in-from-left duration-300',
+          'relative z-[500] h-full bg-[var(--color-bg-elevated)]',
+          'border-r border-[var(--color-border)]',
+          'shadow-2xl',
+          'flex flex-col animate-in slide-in-from-left duration-200',
           sideStyles[side],
           sizeStyles[size]
         )}

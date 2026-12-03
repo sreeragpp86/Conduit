@@ -42,12 +42,12 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
-                  className="w-1.5 h-1.5 rounded-full bg-amber-400/80 animate-bounce"
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)] animate-pulse"
                   style={{ animationDelay: `${i * 0.15}s` }}
                 />
               ))}
             </div>
-            <p className="text-[11px] font-mono text-amber-400/60">Generating…</p>
+            <p className="text-[11px] font-mono text-[var(--color-warning)]">Generating…</p>
           </div>
         );
       case 'COMPLETED':
@@ -82,15 +82,15 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
     <BaseNode<OutputNodeData>
       {...props}
       data={data}
-      nodeColor="#059669"
+      nodeColor="var(--color-output)"
       statusColor="amber"
       sourcePosition={Position.Right}
       targetPosition={Position.Left}
       header={
         <NodeHeader
           icon={<Terminal size={14} />}
-          iconBgColor="#059669"
-          iconColor="#34D399"
+          iconBgColor="var(--color-output-light)"
+          iconColor="var(--color-output)"
           label={data.label}
           typeLabel="output_renderer"
           status={data.status}
@@ -163,14 +163,14 @@ function OutputNodeComponent({ data, ...props }: NodeProps<OutputFlowNode>) {
 
         {/* Stats */}
         {data.output && (
-          <div className="flex items-center gap-3 pt-2 border-t border-[var(--color-border)]">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400/80 text-[10px] font-mono">
-              ~{estimatedTokens} tokens
+          <div className="flex items-center gap-2 pt-2 border-t border-[var(--color-border)] tabular-nums">
+            <span className="inline-flex items-center px-2 py-0.5 rounded bg-[var(--color-output-light)] border border-[var(--color-output)]/20 text-[var(--color-output)] text-[10px] font-mono font-medium">
+              ~{estimatedTokens} tok
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400/80 text-[10px] font-mono">
+            <span className="inline-flex items-center px-2 py-0.5 rounded bg-[var(--color-llm-light)] border border-[var(--color-llm)]/20 text-[var(--color-llm)] text-[10px] font-mono font-medium">
               {wordCount} words
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/20 text-violet-400/80 text-[10px] font-mono">
+            <span className="inline-flex items-center px-2 py-0.5 rounded bg-[var(--color-bg-subtle)] border border-[var(--color-border)] text-[var(--color-fg-muted)] text-[10px] font-mono font-medium">
               {charCount} chars
             </span>
           </div>

@@ -8,10 +8,10 @@ interface Props {
 }
 
 const statusConfig = {
-  IDLE: { ring: 'border-white/20', dot: 'bg-white/30', pulse: false, label: 'IDLE' },
-  RUNNING: { ring: 'border-amber-400/80', dot: 'bg-amber-400', pulse: true, label: 'RUNNING' },
-  COMPLETED: { ring: 'border-emerald-500/80', dot: 'bg-emerald-400', pulse: false, label: 'DONE' },
-  ERROR: { ring: 'border-red-500/80', dot: 'bg-red-400', pulse: false, label: 'ERROR' },
+  IDLE: { ring: 'border-[var(--color-border-strong)]/40', dot: 'bg-[var(--color-fg-subtle)]', pulse: false, label: 'IDLE' },
+  RUNNING: { ring: 'border-[var(--color-warning)]', dot: 'bg-[var(--color-warning)]', pulse: true, label: 'RUNNING' },
+  COMPLETED: { ring: 'border-[var(--color-success)]', dot: 'bg-[var(--color-success)]', pulse: false, label: 'DONE' },
+  ERROR: { ring: 'border-[var(--color-danger)]', dot: 'bg-[var(--color-danger)]', pulse: false, label: 'ERROR' },
 };
 
 export function NodeStatusRing({ status, duration_ms }: Props) {
@@ -36,12 +36,12 @@ export function NodeStatusRing({ status, duration_ms }: Props) {
       <span
         className={`text-[9px] font-mono tracking-widest ${
           status === 'RUNNING'
-            ? 'text-amber-400/80'
+            ? 'text-[var(--color-warning)]'
             : status === 'COMPLETED'
-            ? 'text-emerald-400/80'
+            ? 'text-[var(--color-success)]'
             : status === 'ERROR'
-            ? 'text-red-400/80'
-            : 'text-white/30'
+            ? 'text-[var(--color-danger)]'
+            : 'text-[var(--color-fg-subtle)]'
         }`}
       >
         {config.label}

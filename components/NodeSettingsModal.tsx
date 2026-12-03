@@ -135,10 +135,10 @@ export function NodeSettingsModal({ isOpen, onClose, nodeId }: NodeSettingsModal
 
           {node.type === 'outputNode' && (
             <div className="space-y-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-white/60 mb-1.5">
+              <span className="block text-xs font-mono uppercase tracking-wider text-[var(--color-fg-muted)] mb-1.5">
                 Output Preview
-              </label>
-              <div className="bg-[var(--color-bg-subtle)] border border-[var(--color-border)] rounded-lg p-3 min-h-[100px] font-mono text-xs text-white/70 whitespace-pre-wrap">
+              </span>
+              <div className="bg-[var(--color-bg-subtle)] border border-[var(--color-border)] rounded-lg p-3 min-h-[100px] font-mono text-xs text-[var(--color-fg)] whitespace-pre-wrap">
                 {(node.data as any).output || 'No output yet'}
               </div>
             </div>
@@ -151,7 +151,7 @@ export function NodeSettingsModal({ isOpen, onClose, nodeId }: NodeSettingsModal
                 <Copy size={12} />
                 Duplicate
               </Button>
-              <Button variant="ghost" size="sm" onClick={handleDelete} className="gap-1.5 text-red-400 hover:bg-red-500/10">
+              <Button variant="ghost" size="sm" onClick={handleDelete} className="gap-1.5 text-[var(--color-danger)] hover:bg-[var(--color-danger-light)]">
                 <Trash2 size={12} />
                 Delete
               </Button>

@@ -48,12 +48,12 @@ export function TopBar() {
 
           {/* Brand */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 shadow-sm">
-              <Zap size={16} className="text-white" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--color-fg)] text-[var(--color-bg-elevated)] shadow-sm">
+              <Zap size={16} />
             </div>
             <div className="hidden sm:block leading-tight">
-              <h1 className="text-sm font-bold text-[var(--color-fg)] tracking-tight whitespace-nowrap">Conduit</h1>
-              <p className="text-[10px] font-mono text-[var(--color-fg-muted)] whitespace-nowrap">DAG Workflow Engine</p>
+              <h1 className="text-sm font-bold text-[var(--color-fg)] tracking-[-0.02em] whitespace-nowrap">Conduit</h1>
+              <p className="text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--color-fg-muted)] whitespace-nowrap">DAG Workflow Engine</p>
             </div>
           </div>
 
@@ -164,17 +164,17 @@ function BackendStatusIndicator() {
       side="bottom"
       delay={300}
     >
-      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[10px] font-mono text-white/60 hover:text-white/90 transition-colors">
+      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[10px] font-mono text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors">
         <span className="relative flex h-2 w-2">
           {isOperational === true && (
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
           )}
           <span
             className={cn(
               'relative inline-flex rounded-full h-2 w-2',
-              isOperational === true ? 'bg-emerald-500' :
-              isOperational === false ? 'bg-red-500' :
-              'bg-amber-400'
+              isOperational === true ? 'bg-emerald-600' :
+              isOperational === false ? 'bg-red-600' :
+              'bg-amber-500'
             )}
           />
         </span>
@@ -188,20 +188,19 @@ function ExecuteButton() {
 
   return (
     <Tooltip
-      content={isExecuting ? 'Executing...' : 'Execute DAG (⌘Enter)'}
+      content={isExecuting ? 'Executing workflow...' : 'Execute DAG (⌘Enter)'}
       side="bottom"
-      delay={300}
+      delay={200}
     >
       <Button
         onClick={executeDAG}
         disabled={isExecuting}
+        variant={isExecuting ? 'secondary' : 'primary'}
         size="md"
         leftIcon={<Play size={14} />}
         className={cn(
-          'gap-2',
-          isExecuting
-            ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-            : 'bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500'
+          'gap-2 font-semibold',
+          isExecuting && 'border-amber-500/40 bg-[var(--color-warning-light)] text-[var(--color-warning)]'
         )}
       >
         {isExecuting ? 'Executing…' : 'Execute'}

@@ -66,11 +66,11 @@ export function ExecutionProgress() {
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]">
           <div className="flex items-center gap-2">
             {isCompleted ? (
-              <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400">
+              <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-success-light)] text-[var(--color-success)]">
                 <CheckCircle size={14} />
               </div>
             ) : (
-              <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-violet-500/20 text-violet-400">
+              <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-primary-light)] text-[var(--color-primary)]">
                 <Loader2 size={14} className="animate-spin" />
               </div>
             )}
@@ -129,7 +129,7 @@ export function ExecutionProgress() {
               </div>
               <div className="h-2 bg-[var(--color-bg-subtle)] rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-violet-500 to-blue-500 rounded-full transition-all duration-300"
+                  className="h-full bg-[var(--color-primary)] rounded-full transition-[width] duration-200"
                   style={{ width: `${progress}%` }}
                   animate={{ width: `${progress}%` }}
                 />

@@ -206,13 +206,13 @@ export function TopBar() {
         <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#121214]/90 border border-white/10 shadow-2xl shadow-black/60 backdrop-blur-xl">
           {/* Brand */}
           <div className="flex items-center gap-2 pr-3 border-r border-white/[0.08]">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600">
-              <Zap size={14} className="text-white" />
+            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-fg)] text-[var(--color-bg-elevated)]">
+              <Zap size={14} />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white tracking-tight">Conduit</span>
-                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-violet-500/20 text-violet-400/90 border border-violet-500/20">
+                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-[var(--color-primary-light)] text-[var(--color-primary)] border border-[var(--color-primary)]/20">
                   v0.1.0-alpha
                 </span>
               </div>
@@ -224,7 +224,7 @@ export function TopBar() {
           <div className="flex items-center gap-1.5">
             <button
               onClick={addPromptNode}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-white/60 hover:text-violet-400 hover:bg-violet-500/10 border border-transparent hover:border-violet-500/20 transition-all duration-150"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-white/60 hover:text-[var(--color-prompt)] hover:bg-[var(--color-prompt-light)] border border-transparent hover:border-[var(--color-prompt)]/20 transition-colors duration-150"
             >
               <Plus size={11} /> Prompt
             </button>
@@ -273,10 +273,10 @@ export function TopBar() {
           <button
             onClick={executeDAG}
             disabled={isExecuting}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-150 ${
               isExecuting
                 ? 'bg-amber-500/20 text-amber-400/80 border border-amber-500/30 cursor-not-allowed'
-                : 'bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white border border-transparent shadow-lg shadow-violet-500/20 hover:shadow-violet-500/30 hover:scale-[1.02] active:scale-[0.98]'
+                : 'bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white border border-transparent shadow-sm active:scale-[0.97]'
             }`}
           >
             <Play size={11} className={isExecuting ? 'animate-pulse' : ''} />
